@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#fbf1dd">
-  <meta name="description" content="Bài văn về sự vay mượn, cải biến và sáng tạo của Lưu Quang Vũ từ truyện cổ tích Hồn Trương Ba, da hàng thịt.">
-  <title>Hồn Trương Ba, da hàng thịt · Lưu Quang Vũ</title>
+  <meta name="description" content="Ngữ văn 12T1 · Nhân vật quan trọng, Giấu của, Bình đựng lệ và Thực hành tiếng Việt.">
+  <title>Ngữ văn 12T1 · Bài trình chiếu</title>
   <link rel="icon" href="./assets/dau-son.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./trinh-chieu.css">
-  <script src="./trinh-chieu.js" defer></script>
+  <link rel="stylesheet" href="./trinh-chieu.css?v=3">
+  <script src="./trinh-chieu.js?v=3" defer></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -16,19 +16,27 @@
     <symbol id="collapse" viewBox="0 0 24 24"><path d="M3 8h5V3m13 5h-5V3M3 16h5v5m13-5h-5v5"/></symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18M13 4l8 8-8 8"/></symbol>
     <symbol id="restart" viewBox="0 0 24 24"><path d="M3 5v6h6M4 10a8.4 8.4 0 1 1 1 7"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4 6 3.5 2 4v14q5.5-1 10 2 4.5-3 10-2V4q-5.5-1-10 2v14"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
   </svg>
 
-  <main id="stage" class="is-cover" aria-label="Bài văn trình chiếu">
+  <main id="stage" class="is-cover library" aria-label="Trình chiếu Ngữ văn 12T1">
     <div id="scene" aria-hidden="true">
-      <img src="./assets/hon-va-xac.webp" class="painting portraits" alt="" fetchpriority="high">
+      <img src="./assets/ngu-van.webp" class="painting landscape" alt="" fetchpriority="high">
+      <img src="./assets/hon-va-xac.webp" class="painting portraits" alt="">
       <img src="./assets/ban-co.webp" class="painting garden" alt="">
     </div>
     <header class="top">
       <button type="button" id="home" disabled>
         <img src="./assets/dau-son.svg" alt="" width="48" height="48">
-        <span id="topic">Nghị luận văn học</span>
+        <span id="topic">Bài trình chiếu</span>
+        <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg>
       </button>
       <div class="tools">
+        <div id="parts" role="group" aria-label="Chuyển phần" hidden>
+          <span>Phần</span>
+          <div id="part-buttons"></div>
+        </div>
         <div class="type-tools" role="group" aria-label="Cỡ chữ">
           <button type="button" id="smaller" aria-label="Thu nhỏ chữ" title="Thu nhỏ chữ (−)">A−</button>
           <button type="button" id="larger" aria-label="Phóng to chữ" title="Phóng to chữ (+)">A+</button>
@@ -39,14 +47,32 @@
       </div>
     </header>
 
-    <div id="cover">
+    <section id="library" aria-label="Chọn phần trình chiếu">
+      <div class="contents">
+        <h1>Ngữ văn <i>12T1</i></h1>
+        <nav class="choices" aria-label="Bốn phần Ngữ văn 12T1">
+          <a href="#phan-1" class="choice" data-deck="1"><span class="folio">01</span><span class="piece">Nhân vật quan trọng</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a href="#phan-2" class="choice" data-deck="2"><span class="folio">02</span><span class="piece">Giấu của</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a href="#phan-3" class="choice" data-deck="3"><span class="folio">03</span><span class="piece">Bình đựng lệ</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a href="#phan-4" class="choice" data-deck="4"><span class="folio">04</span><span class="piece">Thực hành tiếng Việt</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </nav>
+        <a href="#hon-truong-ba" data-deck="5" class="previous-work">
+          <svg aria-hidden="true"><use href="#book"/></svg>
+          Hồn Trương Ba, da hàng thịt
+        </a>
+      </div>
+    </section>
+    <div id="cover" hidden>
       <div class="cover-copy">
-        <h1>Hồn Trương Ba,<br><i>da hàng thịt</i></h1>
+        <div id="work-title"></div>
+        <h1 id="essay-title">Hồn Trương Ba,<br><i>da hàng thịt</i></h1>
         <svg class="stroke" viewBox="0 0 164 10" preserveAspectRatio="none" aria-hidden="true">
           <path d="M1 6 Q12 1 29 3T63 1L62 2Q88 0 160 6L122 5 146 7Q82 4 71 7L79 7Q60 9 17 8L11 10 13 8 0 9Z"/>
           <path d="M90 7l36 .5-16 .9zM1 4l12-2-6 2z"/>
         </svg>
-        <p>Sự vay mượn, cải biến và sáng tạo của <b>Lưu Quang Vũ</b> từ truyện cổ tích cùng tên.</p>
+        <p id="essay-intro">Sự vay mượn, cải biến và sáng tạo của <b>Lưu Quang Vũ</b> từ truyện cổ tích cùng tên.</p>
+        <div id="work-info"></div>
+        <div id="jump-list" role="group" aria-label="Đến câu hỏi" hidden></div>
         <button type="button" id="begin" title="Bắt đầu trình chiếu toàn màn hình">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.6c0-1.45 1.48-2.28 2.72-1.55l12.23 7.38c1.22.73 1.22 2.41 0 3.14L7.72 20.95C6.48 21.68 5 20.85 5 19.4Z"/></svg>
           Trình chiếu
@@ -55,11 +81,17 @@
     </div>
 
     <article id="reader" aria-label="Nội dung bài làm" aria-live="polite" aria-atomic="true" hidden></article>
-    <div id="measure" aria-hidden="true"></div>
 
-    <nav class="bottom" aria-label="Điều hướng bài văn" hidden>
+
+    <nav class="bottom" aria-label="Điều hướng trình chiếu" hidden>
       <div id="counter"><span id="number"></span><span class="slash">/</span><span id="total"></span></div>
-      <input id="progress" type="range" min="1" max="28" value="1" step="1" aria-label="Chuyển đến trang">
+      <input id="progress" type="range" min="1" max="10" value="1" step="1" aria-label="Chuyển đến trang">
+      <div id="jump" hidden>
+        <button type="button" id="questions" aria-expanded="false" aria-controls="question-list" title="Chọn câu hoặc về bìa">
+          <span></span><svg class="icon" aria-hidden="true"><use href="#chevron"/></svg>
+        </button>
+        <div id="question-list" role="group" aria-label="Chọn câu" hidden></div>
+      </div>
       <div class="nav-buttons">
         <button type="button" class="circle" id="prev" aria-label="Trang trước" title="Trang trước (←)">
           <svg aria-hidden="true"><use href="#arrow"/></svg>
@@ -122,6 +154,493 @@
       <p class="citation">Chế Lan Viên từng cho rằng: <em>"Khi ta ở chỉ là nơi đất ở / Khi ta đi đất bỗng hóa tâm hồn."</em></p>
       <p>Bằng sự kết hợp hài hòa giữa cốt lõi dân gian và những đổi mới sâu sắc về hình thức lẫn tư tưởng, Lưu Quang Vũ đã chưng cất truyện cổ <em>Hồn Trương Ba, da hàng thịt</em> thành những suy tư lắng đọng về <strong>lẽ sống làm người</strong>.</p>
       <p class="spotlight">Giữa nhịp sống hiện đại hôm nay, vở kịch vẫn là lời nhắc nhở chân thành, thôi thúc mỗi chúng ta biết trân trọng sự sống và giữ gìn vẻ đẹp tâm hồn để <strong>được sống trọn vẹn là chính mình.</strong></p>
+    </section>
+  </template>
+
+  <template id="phan-1" data-label="Nhân vật quan trọng">
+    <header>
+      <p data-doc="0" class="kind"><strong>Văn bản</strong></p>
+      <h2 data-doc="1" class="work"><strong>NHÂN VẬT QUAN TRỌNG</strong> </h2>
+      <p data-doc="2" class="kind category"><strong>CÂU HỎI CUỐI BÀI</strong></p>
+    </header>
+    <section>
+      <h2 data-doc="3" class="question"><strong>Câu 1: Dựa vào phần tóm tắt hài kịch </strong><strong><em>Quan thanh tra</em></strong><strong>, hãy xác định tình huống hiểu lầm của vở kịch.</strong></h2>
+      <div>
+        <p data-doc="4" class="lead"><strong>Trả lời:</strong></p>
+        <p data-doc="5">- Nghe tin sắp có quan thanh tra từ Pê-téc-bua đi vi hành bí mật xuống thị trấn, thị trưởng và đám quan chức vốn tham nhũng, nhiều sai phạm nên hoảng loạn, mất tỉnh táo.</p>
+      </div>
+      <div>
+        <p data-doc="6">- Đúng lúc đó, Khơ-lét-xta-cốp – một công chức quèn từ Pê-téc-bua đi qua, đang nhẵn túi và mắc nợ ở quán trọ – bị hai điền chủ Đốp-chin-xki và Bốp-chin-xki nhìn nhầm là quan thanh tra rồi đồn ầm lên.</p>
+      </div>
+      <div>
+        <p data-doc="7">- Từ sự nhầm lẫn ấy, đám quan chức vội vàng đón rước, nịnh bợ, hối lộ; còn Khơ-lét-xta-cốp ban đầu ngơ ngác, sau hùa theo bốc phét, vơ vét tiền bạc rồi cao chạy xa bay. Sự thật chỉ vỡ lở khi chủ sự bưu điện bóc trộm thư hắn gửi bạn, đúng lúc có tin quan thanh tra thật vừa tới thị trấn.</p>
+      </div>
+    </section>
+    <section>
+      <h2 data-doc="9" class="question"><strong>Câu 2: Đối chiếu hoàn cảnh thực tế của Khơ-lét-xta-cốp (qua phần tóm tắt hồi II của vở kịch) với cuộc sống “thượng lưu” mà nhân vật khoe khoang trong đoạn trích, hãy lí giải nhân vật này đáng cười ở điểm nào.</strong></h2>
+      <div>
+        <p data-doc="10" class="lead"><strong>Trả lời:</strong></p>
+        <p data-doc="11">- Hoàn cảnh thực tế (hồi II): Là viên chức hạng bét ở Pê-téc-bua, thua sạch tiền bạc, sống ăn chịu ở quán trọ, đói khổ và bị chủ quán dọa báo quan bắt giam.</p>
+      </div>
+      <div>
+        <p data-doc="12">- Cuộc sống “thượng lưu” khoe khoang trong đoạn trích: Tự nhận chơi thân với nhà thơ Pu-skin; nhận vơ là tác giả nhiều tác phẩm nổi tiếng (<em>Đám cưới Phi-ga-rô</em>, <em>Rô-be Con Quỷ</em>, <em>Nóc-ma</em>...); ăn súp chở từ Pa-ri, dưa hấu giá 700 rúp; có 35.000 người đưa thư đi mời làm vụ trưởng; ra vào cung điện hằng ngày và sắp lên chức Nguyên soái.</p>
+      </div>
+      <div>
+        <p data-doc="13" class="lead">- Nhân vật đáng cười ở điểm:</p>
+        <p data-doc="14" class="subpoint">  + Sự tương phản lố bịch giữa thực chất hèn kém, rỗng tuếch với vẻ ngoài và lời khoác lác hoang đường, phi lí.</p>
+        <p data-doc="15" class="subpoint">  + Càng say sưa bốc phét, hắn càng tự bộc lộ sự dốt nát và mâu thuẫn trong lời nói (lỡ miệng nói ở tầng 4 rồi chống chế thành tầng 1; nhận vơ tác phẩm nhưng không nhớ tên).</p>
+      </div>
+    </section>
+    <section>
+      <h2 data-doc="17" class="question"><strong>Câu 3: Thị trưởng cùng viên kiểm học Lu-ca Lu-kích, trưởng viện tế bần Ác-tê-mi Phi-líp-pô-vích thể hiện thái độ thế nào trước sự khoác lác, ra oai của Khơ-lét-xta-cốp? Vì sao?</strong></h2>
+      <div>
+        <p data-doc="18" class="lead"><strong>Trả lời:</strong></p>
+        <p data-doc="19" class="lead">- Thái độ của các quan chức:</p>
+        <p data-doc="20" class="subpoint">  + Ban đầu: Chú ý lắng nghe, giữ vẻ cung kính, khúm núm, xu nịnh và tin răm rắp vào những lời khoác lác của Khơ-lét-xta-cốp.</p>
+        <p data-doc="21" class="subpoint">  + Về sau (khi Khơ-lét-xta-cốp càng khoe quyền thế và dọa nạt): Chuyển sang hoảng loạn, khiếp đảm, run rẩy toàn thân, đứng nghiêm, nói năng lắp bắp, líu lưỡi (“Thưa... thưa... quan lớn!”).</p>
+      </div>
+      <div>
+        <p data-doc="22" class="lead">- Nguyên nhân:</p>
+        <p data-doc="23" class="subpoint">  + Họ mặc định Khơ-lét-xta-cốp là quan thanh tra từ thủ đô có quyền sinh quyền sát đối với địa vị của mình.</p>
+        <p data-doc="24" class="subpoint">  + Do tâm lí “có tật giật mình” vì ai cũng tham nhũng, nhiều sai phạm nên nỗi sợ làm tê liệt lí trí, không còn đủ tỉnh táo nhận ra sự vô lí trong lời nói của hắn.</p>
+      </div>
+    </section>
+    <section>
+      <h2 data-doc="26" class="question"><strong>Câu 4: Nhân vật An-na An-đrê-ép-na và Ma-ri-a An-tô-nốp-na đóng vai trò gì trong việc tạo ra tiếng cười trong đoạn trích?</strong></h2>
+      <div>
+        <p data-doc="27" class="lead"><strong>Trả lời:</strong></p>
+        <p data-doc="28">- Kích thích cơn khoác lác của Khơ-lét-xta-cốp: Sự tò mò, xuýt xoa ngưỡng mộ và những câu hỏi sùng bái cuộc sống thủ đô của hai mẹ con khiến Khơ-lét-xta-cốp muốn ra oai trước phụ nữ, đẩy lời bốc phét lên mức hoang đường.</p>
+      </div>
+      <div>
+        <p data-doc="29">- Trực tiếp tạo tiếng cười từ tính cách và đối thoại: Cả hai đều nông cạn, hám danh, thích học đòi; những màn chen ngang, tranh nhau làm duyên rồi cãi vặt nhau giữa hai mẹ con làm tăng nhịp điệu hài hước cho lớp kịch.</p>
+      </div>
+      <div>
+        <p data-doc="30">- Góp phần mở rộng đối tượng châm biếm: Phơi bày thói phù phiếm, trưởng giả học làm sang của giới thượng lưu tỉnh lẻ.</p>
+      </div>
+    </section>
+    <section>
+      <h2 data-doc="32" class="question"><strong>Câu 5: Xác định các thủ pháp trào phúng được tác giả sử dụng trong đoạn trích. Phân tích một thủ pháp nổi bật trong số đó.</strong></h2>
+      <div>
+        <p data-doc="33" class="lead"><strong>Trả lời:</strong></p>
+        <p data-doc="34" class="lead">- Các thủ pháp trào phúng trong đoạn trích:</p>
+        <p data-doc="35" class="subpoint">  + Xây dựng tình huống hiểu lầm (nhận nhầm).</p>
+        <p data-doc="36" class="subpoint">  + Phóng đại (khoa trương) kết hợp tăng tiến.</p>
+        <p data-doc="37" class="subpoint">  + Tương phản, nghịch lí trào phúng.</p>
+        <p data-doc="38" class="subpoint">  + Đối thoại tự bộc lộ, tự mâu thuẫn kết hợp chỉ dẫn sân khấu khắc họa cử chỉ, điệu bộ lố bịch.</p>
+      </div>
+      <div>
+        <p data-doc="39" class="lead">- Phân tích thủ pháp nổi bật – Phóng đại (khoa trương) kết hợp tăng tiến:</p>
+        <p data-doc="40" class="subpoint">  + Biểu hiện: Mức độ bốc phét của Khơ-lét-xta-cốp leo thang liên tục từ ăn súp chở từ Pa-ri, dưa hấu 700 rúp -&gt; thân thiết với Pu-skin -&gt; nhận vơ viết hàng loạt tác phẩm kinh điển -&gt; 35.000 người đưa thư đi mời làm vụ trưởng -&gt; ra vào cung điện hằng ngày và sắp lên chức Nguyên soái.</p>
+      </div>
+      <div>
+        <p data-doc="41" class="subpoint">  + Tác dụng: Tạo tiếng cười châm biếm sắc bén; vừa lột trần bản chất rỗng tuếch, ảo tưởng của kẻ khoác lác, vừa giễu cợt sự ngu muội, khiếp nhược của đám quan chức tin theo.</p>
+      </div>
+    </section>
+    <section>
+      <h2 data-doc="43" class="question"><strong>Câu 6: Qua việc đọc đoạn trích </strong><strong><em>Nhân vật quan trọng</em></strong><strong> và phần tóm tắt hài kịch </strong><strong><em>Quan thanh tra</em></strong><strong>, hãy nêu những điểm đặc sắc về xung đột và kết cấu của vở kịch.</strong></h2>
+      <div>
+        <p data-doc="44" class="lead"><strong>Trả lời:</strong></p>
+        <p data-doc="45" class="lead">- Đặc sắc về xung đột:</p>
+        <p data-doc="46" class="subpoint">  + Không phải xung đột giữa thiện và ác (vở kịch không có nhân vật chính diện; theo Gô-gôn, nhân vật chính diện duy nhất là tiếng cười).</p>
+        <p data-doc="47" class="subpoint">  + Xung đột cốt lõi là giữa bản chất và hiện tượng: giữa thực chất tham nhũng, thối nát, lo sợ của đám quan chức với vỏ bọc đạo mạo; giữa bản chất rỗng tuếch của gã công chức quèn với danh xưng “nhân vật quan trọng”.</p>
+        <p data-doc="48" class="subpoint">  + Xung đột ngầm trong nội bộ đám quan chức: cùng phạm sai lầm nhưng luôn dè chừng, sẵn sàng đổ lỗi và tố cáo lẫn nhau.</p>
+      </div>
+      <div>
+        <p data-doc="49" class="lead">- Đặc sắc về kết cấu:</p>
+        <p data-doc="50" class="subpoint">  + Kết cấu tập trung, chặt chẽ: Toàn bộ 5 hồi xoay quanh một tình huống hiểu lầm duy nhất, diễn biến theo mạch tăng tiến kịch tính (thắt nút -&gt; phát triển -&gt; cao trào -&gt; mở nút bất ngờ qua bức thư bị bóc).</p>
+      </div>
+      <div>
+        <p data-doc="51" class="subpoint">  + Kết thúc đảo ngược độc đáo với “cảnh câm”: Ngay khi sự thật về quan thanh tra giả vỡ lở thì tin quan thanh tra thật đến lập tức ập tới, khiến cả đám quan chức chết lặng, tạo dư âm trào phúng sâu cay.</p>
+      </div>
+    </section>
+    <section>
+      <h2 data-doc="53" class="question"><strong>Câu 7: Theo bạn, thói Khơ-lét-xta-cốp bắt nguồn từ đâu và có thể gây ra những hậu quả gì? Nêu suy nghĩ của bạn về nhận định của Gô-gôn: “ít ai tránh được việc trở nên giống Khơ-lét-xta-cốp, dù chỉ một lần trong đời”.</strong></h2>
+      <div>
+        <p data-doc="54" class="lead"><strong>Trả lời:</strong></p>
+        <p data-doc="55" class="lead">- Nguồn gốc:</p>
+        <p data-doc="56" class="subpoint">  + Chủ quan: Do mặc cảm tự ti, sĩ diện hão, ham hư vinh và muốn được người khác nể trọng nhưng thiếu thực lực.</p>
+        <p data-doc="57" class="subpoint">  + Khách quan: Do môi trường chuộng hình thức, trọng địa vị, thích nịnh bợ tiếp tay.</p>
+      </div>
+      <div>
+        <p data-doc="58" class="lead">- Hậu quả:</p>
+        <p data-doc="59" class="subpoint">  + Với cá nhân: Dễ ảo tưởng về bản thân, lười nỗ lực thực chất; khi bị phát hiện sẽ mất uy tín, lòng tin và trở thành trò cười.</p>
+        <p data-doc="60" class="subpoint">  + Với xã hội: Tạo ra lối sống giả dối, bệnh thành tích, làm xói mòn niềm tin và che lấp những giá trị thật.</p>
+      </div>
+      <div>
+        <p data-doc="61" class="lead">- Suy nghĩ về nhận định của Gô-gôn:</p>
+        <p data-doc="62" class="subpoint">  + Nhận định sâu sắc, chạm đúng tâm lí phổ biến của con người: ai cũng có lúc vì sĩ diện mà muốn tô vẽ, phóng đại bản thân hơn thực tế để được công nhận.</p>
+        <p data-doc="63" class="subpoint">  + Qua đó, Gô-gôn cảnh tỉnh mỗi người cần biết tự nhìn lại mình, sống trung thực với giá trị thật và tỉnh táo trước những lời tâng bốc</p>
+      </div>
+    </section>
+    <p data-doc="64" class="divider"><strong>-------------------------------------------</strong></p>
+  </template>
+  <template id="phan-2" data-label="Giấu của">
+    <header>
+      <p data-doc="65" class="kind"><strong>Văn bản</strong></p>
+      <h2 data-doc="66" class="work"><strong>GIẤU CỦA</strong></h2>
+      <p data-doc="67" class="kind category"><strong>CÂU HỎI CUỐI BÀI</strong></p>
+    </header>
+    <section>
+      <h2 data-doc="68" class="question"><strong>Câu 1: Xác định tình huống gây cười trong đoạn trích Giấu của.</strong></h2>
+      <div>
+        <p data-doc="69"><strong> Hoàn cảnh trớ trêu:</strong> Vợ chồng nhà tư sản <strong>ông bà Đại Cát</strong> tìm mọi cách giấu giếm số tài sản của mình vì lo sợ khi nhà nước thực hiện chính sách công tư hợp doanh và sợ cả người con gái là “con Trinh” phát hiện.</p>
+      </div>
+      <div>
+        <p data-doc="70"><strong>Hành động gây cười:</strong> Trong đêm tối mờ mịt, hai vợ chồng lén lút, lúng túng bàn tính hết chỗ giấu này đến chỗ giấu khác định treo lên buồng ngủ, đem chôn, nhét vào sau khung ảnh của hai vợ chồng rồi đến cả khung ảnh của người mẹ là cụ Đại Lợi. Trong lúc hoảng hốt, hai người đánh rơi gói nghe ti tiếng chuột chạy, tiếng đồng hồ điểm, cả hai đều giật mình thon thót, va vào nhau cào cấu nhầm lẫn tạo nên những tình huống dở khóc dở cười.</p>
+      </div>
+      <div>
+        <p data-doc="71" class="lead">-Hội thoại 1:</p>
+        <p data-doc="72" class="lines"><strong>BÀ ĐẠI CÁT</strong> – Cậu này... hay là treo nó lên buồng ngủ?</p>
+        <p data-doc="73" class="lines"><strong>ÔNG ĐẠI CÁT</strong> – Treo ai lên buồng ngủ?</p>
+        <p data-doc="74" class="lines"><strong>BÀ ĐẠI CÁT</strong> – Treo cậu và tôi...</p>
+        <p data-doc="75" class="lines"><strong>ÔNG ĐẠI CÁT</strong> – Sao lại treo mợ và tôi lên buồng ngủ?</p>
+        <p data-doc="76" class="lines"><strong>BÀ ĐẠI CÁT</strong> – Là tôi bảo treo hai cái ảnh ấy chứ!</p>
+      </div>
+      <div>
+        <p data-doc="77" class="lead">-Hội thoại 2:</p>
+        <p data-doc="78" class="lines"><strong>BÀ ĐẠI CÁT</strong> – Ảnh tôi và ảnh cậu xếp chật cả rồi, còn nhét vào đâu được nữa? <strong>ÔNG ĐẠI CÁT</strong> – Được rồi, cho vào ảnh mẹ... <em>Rờn.</em> Được thêm bà lão làm thần giữ của càng vững!</p>
+      </div>
+      <div>
+        <p data-doc="79" class="lead">-Hội thoại 3: hoảng loạn, lúng túng trong bóng tối</p>
+        <p data-doc="80"><em>Hai người khiêng lúng túng, khiến ông Đại Cát đánh rơi đèn. Căn phòng tối mù.</em> <em>Hai người cùng mò, đâm phải nhau.</em></p>
+        <p data-doc="81" class="lines"><strong>BÀ ĐẠI CÁT</strong> – Lại rú lên. Úi trời!</p>
+        <p data-doc="82" class="lines"><strong>ÔNG ĐẠI CÁT</strong> – <em>Cũng rú lên.</em> Úi trời... Cào cả vào mặt người ta rồi.</p>
+      </div>
+    </section>
+    <section>
+      <h2 data-doc="83" class="question"><strong>Câu 2 : Phân tích tính trào phúng trong ngôn ngữ đối thoại của hai nhân vật.</strong></h2>
+      <div>
+        <p data-doc="84">Trong Giấu của (trích Quẫn – Lộng Chương), tính trào phúng của ngôn ngữ đối thoại bật lên từ sự vênh lệch giữa vỏ bọc tự đắc, trang trọng với tâm thế lén lút, hoảng loạn của vợ chồng Đại Cát trước chủ trương công tư hợp doanh.</p>
+      </div>
+      <div>
+        <p data-doc="85" class="lead">​1. Gây hiểu lầm qua cách nói tránh và hiểu theo nghĩa đen</p>
+        <p data-doc="86">​Dẫn chứng: Bàn giấu vàng sau ảnh thành "Treo cậu và tôi...", bàn chôn của thành "Chôn mợ và tôi ấy à?"; chồng tìm đèn bị rơi ("Đâu mất rồi"), vợ giật thót hỏi "Mất gì? Mất à?" vì tưởng mất gói vàng.</p>
+        <p data-doc="87">​Tác dụng: Tạo tiếng cười từ tình huống "ông nói gà, bà nói vịt", đồng thời mỉa mai sâu cay sự tự vật hóa: hai vợ chồng đã đồng nhất chính sinh mệnh mình với đống của cải.</p>
+      </div>
+      <div>
+        <p data-doc="88" class="lead">​2. Nghịch lí, ngụy biện và tự mâu thuẫn giữa lời nói với hành vi</p>
+        <p data-doc="89">​Dẫn chứng: Ông Đại Cát tự khen cách giấu là "Hở mà kín, kín mà hở", "Họ không công tư hợp doanh ảnh của mình đâu!"; chê vợ "thằng mù sờ voi", chê nhà Đại Hưng chơi "trò tháu cáy" nhưng bản thân lại đang giấu của trong đêm và giật bắn mình vì một con chuột ("Hề, hề... con chuột to quá"). Bà Đại Cát vừa nói mỉa ngược ("Ối chao ơi, sung sướng quá!"), vừa đề xuất vô lí ("đóng cửa lại, đứng canh ở bên trong").</p>
+        <p data-doc="90">​Tác dụng: Nhân vật càng lên giọng khôn ngoan, bản lĩnh càng tự bóc trần sự thiển cận, quẩn quanh và yếu bóng vía.</p>
+      </div>
+      <div>
+        <p data-doc="91" class="lead">​3. Pha trộn khập khiễng các lớp từ ngữ (thủ pháp giễu nhại, hạ thấp)</p>
+        <p data-doc="92">​Dẫn chứng: Dùng từ nghi lễ, tâm linh ("phục vị", "thần giữ của") và từ chính trị, quân sự ("công tư hợp doanh", "tấn công ào ạt") đặt cạnh khẩu ngữ suồng sã ("lạy ông tôi ở đây", "Khỉ!", "Ối trời ơi") trong cảnh mặc đồ ngủ lếch thếch giấu vàng.</p>
+        <p data-doc="93">​Tác dụng: Tạo độ tương phản sắc nét, phơi bày sự kệch cỡm của tư duy tư hữu lỗi thời khi đối diện với dòng chảy mới của thời đại.</p>
+      </div>
+      <div>
+        <p data-doc="94" class="lead">​4. Nhịp điệu đối thoại đứt quãng, gấp gáp</p>
+        <p data-doc="95">​Dẫn chứng: Dày đặc dấu chấm lửng, câu bỏ lửng, hỏi dồn ("nó... nó lộ...", "Cái gì thế? ... Khéo không con U Trinh... nó rình...").</p>
+        <p data-doc="96">​Tác dụng: Trực tiếp khắc họa "nhịp thở" bất an, trạng thái tự dọa mình đến kiệt sức của kẻ bị đồng tiền trói buộc.</p>
+      </div>
+      <div>
+        <p data-doc="97" class="lead">​Đánh giá chung</p>
+        <p data-doc="98">​Nghệ thuật: Ngôn ngữ giàu tính kịch và khả năng cá thể hóa (ông Đại Cát sĩ diện, hay lí sự nhưng yếu bóng vía; bà Đại Cát rụt rè, lúng túng nhưng thực dụng).</p>
+        <p data-doc="99">​Tư tưởng: Tiếng cười vừa châm biếm sâu cay thói vị kỉ, giữ của, vừa có độ bao dung khi cho thấy nỗi khổ tâm tự chuốc lấy của nhân vật, từ đó hướng con người tới lối sống minh bạch, hài hòa với cộng đồng.</p>
+      </div>
+      <div>
+        <p data-doc="100" class="item depth0">Kết hợp âm nhạc và ánh sáng linh hoạt theo từng chuyển biến tâm trạng của nhân vật và diễn biến chi tiết trong cảnh kịch.</p>
+        <p data-doc="101" class="item depth0">Bổ sung và tận dụng hợp lý các đạo cụ sân khấu để gia tăng hiệu quả biểu diễn.</p>
+        <p data-doc="102">Để dàn dựng thành công vở hài kịch đúng với dụng ý của tác giả, bên cạnh chuyên môn và kinh nghiệm chỉ đạo của đạo diễn, mỗi diễn viên (từ vai chính đến vai phụ) đều cần đầu tư tìm hiểu kỹ tác phẩm để thể hiện trọn vẹn tinh thần vở diễn trước khán giả.</p>
+      </div>
+    </section>
+    <section>
+      <h2 data-doc="103" class="question"><strong>Câu 3: Theo bạn, trạng thái “quẫn” của nhân vật ông Đại Cát và bà Đại Cát được thể thiện qua những lời nói, cử chỉ và hành động nào?</strong></h2>
+      <div>
+        <p data-doc="104">Trạng thái “quẫn” (mất bình tĩnh; rơi vào thế cùng hoặc cuống cuồng xoay xở trước biến cố,áp lực) của ông Đại Cát và bà Đại Cát được thể hiện rõ qua lời nói, cử chỉ và hành động hoảng hốt, lo âu của hai nhân vật:</p>
+      </div>
+      <div>
+        <p data-doc="105" class="lines">- Trong lời nói, cả hai luôn ngập ngừng, lắp bắp:
+	+ “Bà Đại Cát: Cậu ạ… tôi thấy để đây… nó… nó lộ… lộ là!”
+	+ “Bà Đại Cát: Cái gì… thế?. Khéo không con U Trinh… nó rình… đấy.”
+	+ “Ông Đại Cát: Cứ để ngay trước mắt thiên hạ… thế mới cao tay”</p>
+      </div>
+      <div>
+        <p data-doc="106" class="lines">- Cử chỉ và hành động:
+	+ Hai nhân vật “run cầm cập”, “rón rén”, “xua tay”, “rụ lên”, “đâm phải nhau” trong bóng tối
+	+ “Hai bóng người dắt tay nhau từ cửa ngang tối om, rón rén đi lượn quanh hai tấm ảnh”
+	+ “Ngồi phịch xuống sập, cào lại mái tóc, tay còn run”</p>
+        <p data-doc="107">=&gt; Những biểu hiện ấy làm nổi bật trạng thái bế tắc, ám ảnh vì tiền của. Đồng thời, tạo nên màu sắc hài hước, trào phúng cho nhân vật.</p>
+      </div>
+    </section>
+    <section>
+      <h2 data-doc="108" class="question"><strong>Câu 4: Việc lặp đi lặp lại chi tiết về những tấm ảnh trong lời chỉ dẫn sân khấu ở phần đầu và phần cuối đoạn trích gợi cho bạn suy nghĩ gì?</strong></h2>
+      <div>
+        <p data-doc="109" class="item depth0"><strong>Tạo kết cấu đầu cuối tương ứng</strong>, giúp đoạn trích có tính liên kết, chặt chẽ và tạo ấn tượng sâu sắc cho người đọc.</p>
+        <p data-doc="110" class="item depth0">Nhấn mạnh sự ám ảnh, lo lắng và tâm trạng bất an của vợ chồng ông bà Đại Cát trong việc tìm cách che giấu tài sản, tránh bị người khác phát hiện.</p>
+      </div>
+      <div>
+        <p data-doc="111" class="item depth0">Làm nổi bật chi tiết ông Đại Cát lợi dụng ngay cả hình ảnh người mẹ để cất giấu tài sản, qua đó bộc lộ bản chất khôn lỏi, giả dối, tham lam và sự thiếu tôn trọng đối với những giá trị gia đình.</p>
+      </div>
+      <div>
+        <p data-doc="112" class="item depth0"><strong>Tăng tính trào phúng, châm biếm</strong> cho đoạn trích, tạo nên tiếng cười vừa hài hước vừa có ý nghĩa phê phán.</p>
+        <p data-doc="113" class="item depth0">Qua đó, thể hiện thái độ phê phán của tác giả đối với những con người chỉ biết chạy theo lợi ích cá nhân, sẵn sàng bất chấp đạo đức và tình cảm gia đình để bảo vệ tài sản của mình.</p>
+      </div>
+    </section>
+    <section>
+      <h2 data-doc="114" class="question"><strong>Câu 5: Bạn thấy hai nhân vật “đáng cười” trong đoạn trích này đáng ghét hay đáng thương? Tại sao?</strong></h2>
+      <div>
+        <p data-doc="115">Theo em, hai nhân vật “đáng cười” trong đoạn trích kịch <em>Giấu của</em> (Lộng Chương) <strong>vừa đáng ghét (đáng phê phán) vừa đáng thương</strong>. Hai khía cạnh này đan xen, tạo nên chiều sâu nhân văn cho tiếng cười châm biếm của tác phẩm:</p>
+      </div>
+      <div>
+        <p data-doc="117" class="item depth0 lead"><strong>Góc độ đáng ghét (đáng phê phán):</strong></p>
+        <p data-doc="118" class="item depth1">Hai ông bà Đại Cát bộc lộ rõ bản chất tham lam, ích kỷ, tìm mọi cách tẩu tán tài sản riêng để trốn tránh chủ trương công tư hợp doanh của Nhà nước.</p>
+      </div>
+      <div>
+        <p data-doc="119" class="item depth1 lead"><strong>Dẫn chứng nguyên văn từ văn bản:</strong></p>
+        <p data-doc="120" class="item depth2">Vì không tin tưởng ai, kể cả người thân, hai vợ chồng bàn nhau giấu "vòng xuyến tư trang" ra sau khung ảnh treo giữa nhà với triết lí giảo hoạt: <em>"Cứ để ngay trước mắt thiên hạ... thế mới cao tay. Họ không công tư hợp doanh ảnh của mình đâu!"</em>.</p>
+      </div>
+      <div>
+        <p data-doc="121" class="item depth2">Họ dè chừng, giấu giếm cả con gái vì sợ bị khai ra: <em>"Để trong két, con Trinh nó mở ra luôn, có bao nhiêu nó biết cả... Đến lúc phải khai vốn, nó lại khai ra hết thì hỏng bét!"</em>, hay <em>"Không được! Chôn xuống đào lên lỉnh kỉnh, nhỡ con U Trinh nó biết..."</em>.</p>
+      </div>
+      <div>
+        <p data-doc="122" class="item depth2">Khi ảnh của hai vợ chồng đã nhét chật cứng, ông Đại Cát nhẫn tâm lợi dụng cả tấm ảnh người mẹ đã khuất để làm "bình phong": <em>"Được rồi, cho vào ảnh mẹ... Rỡn. Được thêm bà lão làm thần giữ của càng vững!"</em>. Sự toan tính mù quáng, bất chấp cả tình thân và đạo lí khiến họ tự đẩy mình vào những hành động lố bịch, dở khóc dở cười.</p>
+      </div>
+      <div>
+        <p data-doc="123" class="item depth0 lead"><strong>Góc độ đáng thương:</strong></p>
+        <p data-doc="124" class="item depth1">Đằng sau sự tham lam ấy là tâm lí hoang mang, thiếu hiểu biết và nỗi sợ hãi thường trực của những người tư sản trước bước ngoặt lớn của thời cuộc.</p>
+        <p data-doc="125" class="item depth1 lead"><strong>Dẫn chứng nguyên văn từ văn bản:</strong></p>
+        <p data-doc="126" class="item depth2">Vì nhận thức hạn hẹp, bà Đại Cát ấm ức, nuối tiếc lối làm ăn cũ: <em>"Ôi chao ơi, sung sướng quá! Đang buôn đang bán thì đùng đùng chuyển hướng cơ. Cậu làm khổ lây cả tôi"</em>.</p>
+      </div>
+      <div>
+        <p data-doc="127" class="item depth2">Cả hai vợ chồng tự giam mình trong nỗi bất an, luôn sống trong trạng thái căng thẳng, giật mình thon thót ngay trong chính ngôi nhà của mình: bà Đại Cát thì <em>"Hai ống quần trắng của bà Đại Cát hơi rung rung"</em>, <em>"run cầm cập"</em>, <em>"Ngồi phịch xuống sập, cào lại mái tóc, tay còn run"</em>, sợ hãi đến mức <em>"Nhưng tôi đứng một mình ngoài ấy, tôi sợ lắm!"</em>; còn ông Đại Cát thì chỉ thấy một con chuột cũng <em>"giật thót người, nhảy lùi lại"</em>, nghe tiếng đồng hồ điểm bốn tiếng đã <em>"Bàng hoàng. Sắp sáng rồi..."</em> và bị ám ảnh bởi những cụm từ như <em>"tấn công ào ạt"</em>, <em>"trở tay không kịp"</em>. Đến cuối cảnh, ngay cả ông Đại Cát cũng phải <em>"sắc giọng lạc hẳn"</em> và thốt lên <em>"Tắt đèn đi... sáng quá"</em> vì không dám đối diện với tấm ảnh của mẹ.</p>
+      </div>
+      <div>
+        <p data-doc="128"><strong>Kết luận:</strong> Tiếng cười của Lộng Chương không nhằm vùi dập hoàn toàn nhân vật mà mang ý nghĩa phê phán thói tư hữu lạc hậu, đồng thời bộc lộ sự cảm thông sâu sắc trước những bỡ ngỡ, lo âu và sự tự đánh mất bình yên của con người khi cố bám víu vào của cải vật chất.</p>
+      </div>
+    </section>
+    <section>
+      <h2 data-doc="130" class="question"><strong>Câu 6. Hãy chỉ ra xung đột giữa thực tế và lí tưởng được thể hiện trong đoạn trích.</strong></h2>
+      <div>
+        <p data-doc="131" class="lead"><strong>1. Thực tế (cái thấp kém, đáng cười)</strong></p>
+        <p data-doc="132" class="item depth0"><strong>Bản chất tham lam, tôn thờ của cải:</strong> Trước chủ trương cải tạo công thương nghiệp tư bản tư doanh, vợ chồng ông bà Đại Cát không chịu từ bỏ tư tưởng tư hữu, luôn đặt tài sản cá nhân lên trên hết.</p>
+        <p data-doc="133" class="item depth0"><strong>Hành động gian dối, lố bịch:</strong> Thay vì chấp hành minh bạch, họ tìm đủ mọi mánh khóe lén lút để tẩu tán, giấu giếm vàng bạc, tài sản quý giá.</p>
+      </div>
+      <div>
+        <p data-doc="134" class="item depth0"><strong>Tình thế "quẫn" và sự tha hóa:</strong> Lòng tham cùng nỗi lo sợ bị phát hiện khiến vợ chồng ông Đại Cát luôn sống trong trạng thái thấp thỏm, tính toán chi li, nghi kị và tự đẩy mình vào những tình huống dở khóc dở cười, làm méo mó cả các mối quan hệ gia đình.</p>
+      </div>
+      <div>
+        <p data-doc="135" class="lead"><strong>2. Lí tưởng (chuẩn mực đạo đức và xu thế thời đại)</strong></p>
+        <p data-doc="136" class="item depth0"><strong>Xu thế tất yếu của xã hội mới:</strong> Chủ trương cải tạo công thương nghiệp (công tư hợp doanh) hướng tới việc xây dựng nền kinh tế tập thể, đặt lợi ích chung của đất nước và cộng đồng lên trên lợi ích vị kỉ của cá nhân.</p>
+        <p data-doc="137" class="item depth0"><strong>Chuẩn mực sống tiến bộ:</strong> Đề cao lối sống trung thực, ngay thẳng, minh bạch; con người làm chủ cuộc sống và coi trọng tình cảm, nhân phẩm thay vì để đồng tiền và vật chất nô dịch.</p>
+      </div>
+      <div>
+        <p data-doc="138" class="lead"><strong>3. Bản chất và ý nghĩa của xung đột</strong></p>
+        <p data-doc="139" class="item depth0">Xung đột nảy sinh khi <strong>thực tế tầm thường, lỗi thời</strong> (tư tưởng bám víu vào của cải riêng bằng mọi thủ đoạn) va chạm trực diện với <strong>lí tưởng cao đẹp, tất yếu của thời đại</strong> (sống trung thực, hòa nhập vào công cuộc xây dựng xã hội mới).</p>
+        <p data-doc="140" class="item depth0">Khoảng cách quá lớn giữa cái thấp kém của nhân vật với chuẩn mực lí tưởng đã làm bật lên <strong>tiếng cười châm biếm, mỉa mai</strong> sâu sắc, qua đó phê phán thói tham lam, ích kỉ của tầng lớp tư sản và khẳng định sự thắng thế tất yếu của những giá trị mới.</p>
+      </div>
+    </section>
+    <section>
+      <h2 data-doc="141" class="question"><strong>Câu 7. </strong><strong><em>Đề bài: Nếu là đạo diễn dàn dựng đoạn trích này trên sân khấu, bạn sẽ lưu ý diễn viên những điểm gì?</em></strong></h2>
+      <div>
+        <p data-doc="142">Nếu là đạo diễn dàn dựng đoạn trích <em>"Giấu của"</em> trên sân khấu, cần lưu ý với diễn viên và ê-kíp các điểm sau:</p>
+        <p data-doc="143" class="item depth0"><strong>Thể hiện tâm trạng nhân vật:</strong> Cần lột tả chân thực diễn biến tâm lý lo lắng, hoang mang và bế tắc của hai nhân vật chính là ông Đại Cát và bà Đại Cát.</p>
+      </div>
+      <div>
+        <p data-doc="144" class="item depth0 lead"><strong>Ngôn ngữ và hành động:</strong></p>
+        <p data-doc="145" class="item depth1">Lời thoại và cử chỉ phải phù hợp với tính cách cũng như trạng thái tâm lý của từng nhân vật.</p>
+        <p data-doc="146" class="item depth1">Từng câu từ cần được thể hiện tự nhiên, chân thật nhưng vẫn giữ trọn chất hài hước và sắc thái châm biếm đặc trưng của hài kịch.</p>
+      </div>
+      <div>
+        <p data-doc="147" class="item depth0 lead"><strong>Diễn xuất và sự phối hợp:</strong></p>
+        <p data-doc="148" class="item depth1">Diễn xuất cần khéo léo, sinh động, tự nhiên và có sức thuyết phục cao.</p>
+        <p data-doc="149" class="item depth1">Đảm bảo sự tung hứng, tương tác ăn ý giữa các nhân vật trên sân khấu.</p>
+        <p data-doc="150" class="item depth1">Xác định rõ đối tượng khán giả mục tiêu để lựa chọn cách biểu đạt truyền tải trọn vẹn thông điệp của tác phẩm.</p>
+      </div>
+      <div>
+        <p data-doc="151" class="item depth0 lead"><strong>Kỹ thuật sân khấu hỗ trợ:</strong></p>
+        <p data-doc="152" class="item depth1">Kết hợp âm nhạc và ánh sáng linh hoạt theo từng chuyển biến tâm trạng của nhân vật và diễn biến chi tiết trong cảnh kịch.</p>
+        <p data-doc="153" class="item depth1">Bổ sung và tận dụng hợp lý các đạo cụ sân khấu để gia tăng hiệu quả biểu diễn.</p>
+      </div>
+      <div>
+        <p data-doc="154">Để dàn dựng thành công vở hài kịch đúng với dụng ý của tác giả, bên cạnh chuyên môn và kinh nghiệm chỉ đạo của đạo diễn, mỗi diễn viên (từ vai chính đến vai phụ) đều cần đầu tư tìm hiểu kỹ tác phẩm để thể hiện trọn vẹn tinh thần vở diễn trước khán giả.</p>
+      </div>
+    </section>
+    <p data-doc="155" class="divider">--------------------------------</p>
+  </template>
+  <template id="phan-3" data-label="Bình đựng lệ">
+    <header>
+      <p data-doc="156" class="kind"><strong>Văn bản</strong></p>
+      <h2 data-doc="157" class="work"><strong>BÌNH ĐỰNG LỆ </strong></h2>
+      <p data-doc="158" class="author"><strong>-Chế Lan Viên-</strong></p>
+      <p data-doc="159" class="kind category"><strong>CÂU HỎI CUỐI BÀI</strong></p>
+      <p data-doc="160" class="ref">Mục II. Luyện tập và vận dụng – 1. Đọc (SGK Ngữ văn 12, tập 1, Kết nối tri thức, trang 159–160)</p>
+    </header>
+    <section>
+      <h2 data-doc="161" class="question"><strong>Câu 1. Có thể xếp bài thơ Bình đựng lệ vào loại thơ tượng trưng được không? Vì sao?</strong></h2>
+      <div>
+        <p data-doc="162">Có thể xếp <em>Bình đựng lệ</em> vào loại thơ tượng trưng vì các đặc điểm sau:</p>
+        <p data-doc="164" class="item depth0"><strong>Xây dựng hình tượng biểu tượng đa nghĩa:</strong> Xuyên suốt bài thơ là hình ảnh <em>"bình đựng lệ"</em> (<em>"chiếc bình con"</em>, <em>"chiếc bình xưa"</em>). Nó vừa mang hình hài vật thể cụ thể (<em>"vỏ ốc hoá vôi"</em>, <em>"rễ cây bám bình hoá thạch"</em>, <em>"nét hoa văn"</em>), vừa gợi mở những suy tư phổ quát về nỗi đau và phận người.</p>
+      </div>
+      <div>
+        <p data-doc="165" class="item depth0"><strong>Mở rộng liên tưởng vượt khỏi tri giác thông thường:</strong> Bài thơ đặt hình ảnh chiếc bình trong những chiều kích không gian, thời gian rộng lớn, vượt ngoài tầm kiểm soát của con người (<em>"từ sâu thẳm không tên"</em>, <em>"sóng triều vạn kỉ"</em>, <em>"như Tua Rua, sao Chổi"</em>).</p>
+      </div>
+      <div>
+        <p data-doc="166" class="item depth0"><strong>Khai thác chất liệu từ vốn tri thức văn hoá, triết học:</strong> Các chi tiết trong bài không thiên về tả cảnh trực tiếp mà gắn với trải nghiệm đọc, chiêm nghiệm về lịch sử, tôn giáo, văn chương và triết học (<em>"người xưa"</em>, <em>"rao giảng về hư vô"</em>, <em>"ăn miếng buồn trong thơ / uống nỗi đau ở triết"</em>).</p>
+      </div>
+    </section>
+    <section>
+      <h2 data-doc="167" class="question"><strong>Câu 2. Theo hiểu biết của bạn, hình ảnh "bình đựng lệ" có thể gợi nhớ đến những câu chuyện cổ nào?</strong></h2>
+      <div>
+        <p data-doc="168" class="item depth0"><strong>Chuyện Ông lão đánh cá và con quỷ (trong Nghìn lẻ một đêm):</strong> Kể về một chiếc bình cổ bị niêm phong và ném xuống biển sâu, nhiều năm sau lại được người đánh cá vớt lên, giải phóng thứ từng bị nhốt kín bên trong. Chi tiết này rất gần với đoạn mở đầu bài thơ: <em>"Từ sâu thẳm không tên / Vớt lên bình đựng lệ / Người xưa ném nỗi đau vào bể"</em>.</p>
+      </div>
+      <div>
+        <p data-doc="169" class="item depth0"><strong>Thần thoại Hy Lạp về Chiếc hộp Pandora:</strong> Một vật chứa gom giữ mọi nỗi đau khổ, tai ương của nhân loại, khi đã hiện diện thì không thể xóa bỏ hoàn toàn khỏi đời sống con người.</p>
+      </div>
+      <div>
+        <p data-doc="170" class="item depth0"><strong>Tập tục cổ đại về lọ đựng nước mắt (lacrymatory):</strong> Ở Hy Lạp – La Mã cổ đại, người ta từng dùng những chiếc bình nhỏ hứng nước mắt người thân rồi chôn theo người đã khuất để lưu giữ nỗi thương tiếc. Ngoài ra, hình ảnh nước mắt kết tinh thành vật thể lâu bền cũng gợi liên tưởng tới chi tiết nước mắt hóa ngọc trong truyền thuyết <em>An Dương Vương và Mị Châu – Trọng Thủy</em>.</p>
+      </div>
+    </section>
+    <section>
+      <h2 data-doc="171" class="question"><strong>Câu 3. "Bình đựng lệ" là biểu tượng của cái gì? Căn cứ vào đâu để xác định những hàm nghĩa của biểu tượng này?</strong></h2>
+      <div>
+        <p data-doc="172" class="lead"><strong>Hàm nghĩa của biểu tượng:</strong></p>
+        <p data-doc="174" class="item depth0">Trước hết, <em>"bình đựng lệ"</em> là biểu tượng cho nỗi đau khổ, mất mát dai dẳng của con người qua nhiều thế hệ — thứ con người muốn chôn vùi, quên đi nhưng chưa bao giờ mất hẳn.</p>
+        <p data-doc="175" class="item depth0">Ở tầng nghĩa sâu hơn, chiếc bình còn là biểu tượng cho ký ức chung của nhân loại và giới hạn trong nhận thức của con người: dù ta tưởng thời gian hay các học thuyết đã giải thích, hóa giải được hết nỗi đau, thực tế nó vẫn luôn tồn tại và buộc con người phải đối diện.</p>
+      </div>
+      <div>
+        <p data-doc="177" class="lead"><strong>Căn cứ trong văn bản:</strong></p>
+        <p data-doc="178" class="item depth0">Ngay khổ đầu, tác giả nói rõ bản chất của chiếc bình: <em>"Người xưa ném nỗi đau vào bể / Nhờ sóng triều vạn kỉ / Lấp vùi trong lãng quên"</em>.</p>
+        <p data-doc="179" class="item depth0">Chiếc bình bị vứt bỏ nhưng vẫn trồi lên, nguyên vẹn qua thời gian (<em>"Chiếc bình tuột khỏi tay nhân loại / Lại về trở lại"</em>, <em>"Chiếc bình kia vẫn còn"</em>, <em>"Nét hoa văn vẫn cười"</em>).</p>
+      </div>
+      <div>
+        <p data-doc="180" class="item depth0">Phản ứng của nhân vật trữ tình: một người từng đi qua chiến tranh (<em>"Tôi từ xứ lắm bom / Giáp mặt nghìn lần cùng cái chết"</em>) và từng chiêm nghiệm nhiều về nỗi buồn trong sách vở (<em>"Ăn miếng buồn trong thơ / Uống nỗi đau ở triết"</em>) nhưng đứng trước <em>"chiếc bình con"</em> vẫn <em>"cứ bàng hoàng"</em>. Chi tiết này cho thấy sức nặng của chiếc bình nằm ở nỗi đau mang tính nhân loại, vượt lên trên trải nghiệm riêng lẻ.</p>
+      </div>
+    </section>
+    <section>
+      <h2 data-doc="181" class="question"><strong>Câu 4. Tìm những câu thơ thể hiện nhận thức của tác giả về sự tồn tại vĩnh cửu của "bình đựng lệ". Tác giả phát biểu nhận thức này dựa trên những trải nghiệm cá nhân nào?</strong></h2>
+      <div>
+        <p data-doc="182" class="lead"><strong>Những câu thơ thể hiện sự tồn tại vĩnh cửu của "bình đựng lệ":</strong></p>
+        <p data-doc="184" class="item depth0"><em>"Dẫu không chu kì / Như Tua Rua, sao Chổi / Chiếc bình tuột khỏi tay nhân loại / Lại về trở lại / Nằm kia"</em></p>
+        <p data-doc="185" class="item depth0"><em>"Ờ, thế mà chả có gì mất hết / Chiếc bình kia vẫn còn / Vỏ ốc hoá vôi / Rễ cây bám bình hoá thạch / Nét hoa văn vẫn cười"</em></p>
+        <p data-doc="186" class="item depth0"><em>"Chiếc bình xưa vẫn đó / Người này vứt để quên / Người kia cầm lại nhớ / Thời này dù vứt bỏ / Thì thời kia nhặt lên."</em></p>
+      </div>
+      <div>
+        <p data-doc="188" class="lead"><strong>Trải nghiệm cá nhân làm cơ sở cho nhận thức này:</strong></p>
+        <p data-doc="190" class="item depth0"><strong>Trải nghiệm thực tế khắc nghiệt của chiến tranh:</strong> Tác giả từng sống giữa bom đạn, nhiều lần đối diện ranh giới sinh tử (<em>"Tôi từ xứ lắm bom / Giáp mặt nghìn lần cùng cái chết"</em>).</p>
+      </div>
+      <div>
+        <p data-doc="191" class="item depth0"><strong>Trải nghiệm về tư tưởng, sách vở:</strong> Ông từng nghe và tiếp thu nhiều quan niệm về sự vô thường, mất còn qua tôn giáo, thơ ca, triết học (<em>"Ta đã nghe rao giảng về hư vô / Tro tàn, gió rét / Ăn miếng buồn trong thơ / Uống nỗi đau ở triết"</em>).</p>
+      </div>
+      <div>
+        <p data-doc="192" class="item depth0">Từng trải qua chừng ấy biến cố và suy tư, tác giả ngỡ mình đã quen với mất mát hay hiểu thấu lẽ hư vô. Vậy mà khi đứng trước <em>"chiếc bình con"</em>, ông <em>"vẫn cứ bàng hoàng"</em>. Chính cảm giác chấn động ấy cho thấy nỗi đau không tan biến theo thời gian hay lời rao giảng, mà luôn bám rễ và quay trở lại cùng đời sống loài người.</p>
+      </div>
+    </section>
+    <section>
+      <h2 data-doc="193" class="question"><strong>Câu 5. Thủ pháp đối lập đã được tác giả vận dụng như thế nào và đạt hiệu quả nghệ thuật gì?</strong></h2>
+      <div>
+        <p data-doc="194" class="lead"><strong>Cách tác giả vận dụng thủ pháp đối lập:</strong></p>
+        <p data-doc="196" class="item depth0"><em>Trừu tượng – cụ thể:</em> Đặt những khái niệm vô hình (<em>"sâu thẳm không tên"</em>, <em>"nỗi đau"</em>, <em>"lãng quên"</em>) cạnh vật thể hữu hình (<em>"bình đựng lệ"</em>, <em>"chiếc bình con"</em>, <em>"vỏ ốc hoá vôi"</em>, <em>"rễ cây bám bình hoá thạch"</em>).</p>
+        <p data-doc="197" class="item depth0"><em>Mong muốn chủ quan – thực tại trớ trêu:</em> Con người muốn <em>"ném nỗi đau vào bể"</em>, <em>"lấp vùi trong lãng quên"</em>, nhưng thực tế chiếc bình <em>"lại về trở lại / Nằm kia"</em>, <em>"chả có gì mất hết / Chiếc bình kia vẫn còn"</em>.</p>
+      </div>
+      <div>
+        <p data-doc="198" class="item depth0"><em>Cái dữ dội, lớn lao – cái nhỏ bé nhưng gây chấn động:</em> <em>"Xứ lắm bom"</em>, <em>"giáp mặt nghìn lần cùng cái chết"</em>, <em>"rao giảng về hư vô"</em> đặt cạnh <em>"chiếc bình con"</em> khiến nhân vật trữ tình <em>"vẫn cứ bàng hoàng"</em>.</p>
+        <p data-doc="199" class="item depth0"><em>Ngắn ngủi – lâu dài, mong manh – bền bỉ:</em> <em>"hoa chỉ một ngày"</em> đối lập với <em>"sóng kia vạn tuổi"</em>; <em>"đời nhiều chuyện rủi"</em> đối lập với <em>"rất nghèo cơ may"</em>; <em>"vỏ ốc hoá vôi / rễ cây bám bình hoá thạch"</em> đối lập với <em>"nét hoa văn vẫn cười"</em>.</p>
+      </div>
+      <div>
+        <p data-doc="200" class="item depth0"><em>Hành động trái ngược lặp lại giữa các thế hệ:</em> <em>"Người này vứt để quên"</em> – <em>"Người kia cầm lại nhớ"</em>; <em>"Thời này dù vứt bỏ"</em> – <em>"Thì thời kia nhặt lên"</em>.</p>
+      </div>
+      <div>
+        <p data-doc="202" class="lead"><strong>Hiệu quả nghệ thuật:</strong></p>
+        <p data-doc="204" class="item depth0">Tạo độ căng cho tứ thơ và làm nổi bật nghịch lý của đời sống: con người càng tìm cách chối bỏ hay lãng quên nỗi đau, nó lại càng hiện hữu rõ rệt.</p>
+        <p data-doc="205" class="item depth0">Khắc sâu sự tồn tại dai dẳng, tuần hoàn của chiếc bình (nỗi đau và ký ức nhân loại) qua mọi biến thiên thời gian.</p>
+        <p data-doc="206" class="item depth0">Giúp nhịp thơ tự do trở nên chắc gọn, dứt khoát, tăng sức nặng cho phần chiêm nghiệm ở cuối bài.</p>
+      </div>
+    </section>
+    <section>
+      <h2 data-doc="207" class="question"><strong>Câu 6. Nêu nhận xét về màu sắc nghị luận của bài thơ thông qua một số dấu hiệu hình thức mang tính đặc trưng.</strong></h2>
+      <div>
+        <p data-doc="208" class="lead"><strong>Các dấu hiệu hình thức đặc trưng:</strong></p>
+        <p data-doc="210" class="item depth0"><strong>Hệ thống từ ngữ biểu thị quan hệ lập luận (nhượng bộ, tương phản, kết luận):</strong> <em>"Dẫu không..."</em>, <em>"vẫn cứ..."</em>, <em>"Ờ, thế mà..."</em>, điệp cấu trúc <em>"Dù... Dù... Dù... Mà..."</em>, cặp quan hệ từ <em>"dù... thì..."</em>.</p>
+        <p data-doc="211" class="item depth0"><strong>Thán từ và khẩu ngữ mang sắc thái đối thoại, phản biện:</strong> <em>"Ồ! Ta đã nghe..."</em>, <em>"Ờ, thế mà chả có gì mất hết"</em>. Cách nói này tạo cảm giác tác giả đang trực tiếp đối thoại, phản bác lại các quan niệm <em>"rao giảng về hư vô"</em> và tự điều chỉnh nhận thức của chính mình.</p>
+      </div>
+      <div>
+        <p data-doc="212" class="item depth0"><strong>Lớp từ ngữ thiên về khái niệm, tư duy trừu tượng:</strong> <em>"nhân loại"</em>, <em>"chu kì"</em>, <em>"hư vô"</em>, <em>"triết"</em>, <em>"cơ may"</em>.</p>
+        <p data-doc="213" class="item depth0"><strong>Cấu trúc câu đúc kết mang tính quy luật:</strong> Bốn dòng kết ngắn gọn, đối xứng như một lời tổng kết về quy luật tồn tại của nỗi đau (<em>"Người này vứt để quên / Người kia cầm lại nhớ / Thời này dù vứt bỏ / Thì thời kia nhặt lên"</em>).</p>
+      </div>
+      <div>
+        <p data-doc="215" class="lead"><strong>Nhận xét:</strong></p>
+        <p data-doc="216" class="prose">Màu sắc nghị luận rất đậm, thể hiện rõ phong cách thơ giàu suy tưởng, triết lý của Chế Lan Viên (nhất là trong tập <em>Di cảo thơ</em>). Tuy dùng nhiều thao tác lập luận và đối chiếu, bài thơ vẫn tránh được cảm giác khô cứng vì mọi suy ngẫm đều neo vào trải nghiệm có thật (<em>"Tôi từ xứ lắm bom..."</em>), cảm xúc <em>"bàng hoàng"</em> và những hình ảnh giàu sức gợi (<em>"hoa trúc đào đỏ chói"</em>, <em>"ném thia lia"</em>, <em>"nét hoa văn vẫn cười"</em>). Nhờ vậy, bài thơ vừa chặt chẽ về lý lẽ vừa có sức ám ảnh về cảm xúc.</p>
+      </div>
+    </section>
+    <section>
+      <h2 data-doc="217" class="question"><strong>Câu 7. Viết đoạn văn (khoảng 200 chữ) bày tỏ thái độ đồng cảm hay không đồng cảm của bạn đối với nỗi niềm và nhận thức của tác giả được bộc lộ qua bài thơ.</strong></h2>
+      <div>
+        <p data-doc="218" class="prose">	Đọc <em>Bình đựng lệ</em> của Chế Lan Viên, tôi đồng cảm với nỗi bàng hoàng và cái nhìn tỉnh táo của tác giả về nỗi đau trong đời sống con người. Con người thường muốn chôn vùi quá khứ buồn bã bằng cách "ném nỗi đau vào bể", tin rằng thời gian hay những lý thuyết về "hư vô" sẽ giúp mọi thứ trôi vào quên lãng. Thực tế lại không đơn giản như vậy. Nỗi đau không tan biến hẳn mà lắng lại trong ký ức, để rồi "thời này dù vứt bỏ / thì thời kia nhặt lên". Ngay cả người từng đi qua bom đạn, <em>"giáp mặt nghìn lần cùng cái chết"</em> vẫn có lúc khựng lại trước một "chiếc bình con" chứa nước mắt của người xưa. Tôi thấy điều tác giả viết rất thật, vì nỗi đau là một phần tất yếu của kiếp người và lịch sử. Tuy vậy, thừa nhận sự dai dẳng của nỗi đau không đồng nghĩa với buông xuôi hay bi quan. Nhận ra <em>"chiếc bình xưa vẫn đó"</em> giúp ta bớt chủ quan trước cuộc đời, biết nhìn lại quá khứ bằng sự trân trọng và giữ cho mình khả năng rung động trước nỗi khổ của người khác.</p>
+      </div>
+    </section>
+    <p data-doc="219" class="divider">-------------------------------------------------------</p>
+  </template>
+  <template id="phan-4" data-label="Thực hành tiếng Việt">
+    <header>
+      <p data-doc="221" class="kind"><strong>Thực hành tiếng Việt</strong></p>
+      <h2 data-doc="222" class="work long"><strong>NGHỆ THUẬT SỬ DỤNG ĐIỂN CỐ TRONG TÁC PHẨM VĂN HỌC</strong></h2>
+    </header>
+    <section>
+      <h2 data-doc="223" class="question"><strong>Câu 1:</strong></h2>
+      <div>
+        <p data-doc="224" class="lead"><strong><u>Những điển cố sử dụng trong bài:</u></strong></p>
+        <p data-doc="225"><em>- "Dời củi khỏi bếp tranh, để phòng cháy trước khi chưa cháy "</em></p>
+        <p data-doc="226" class="meaning">        =&gt; Xuất phát từ bài thơ “Dạ Tạ” của Đỗ Phủ: thể hiện tầm quan trọng của việc phòng ngừa, chủ động trong việc ứng phó với một việc trước khi nó xảy ra.</p>
+      </div>
+      <div>
+        <p data-doc="227"><strong><em>- "Bồng môn" </em></strong><em>("lúc nhỏ sinh ở bồng môn"): </em></p>
+        <p data-doc="228" class="meaning"><em>        =&gt; Cửa cỏ bồng, chỉ nhà nghèo, xuất thân thấp hèn, bình dị.</em></p>
+        <p data-doc="229"><strong>-"Tiêu thất" </strong>(<em>"khi lớn được hầu nơi tiêu thất"</em>):</p>
+        <p data-doc="230" class="meaning">        =&gt;  Nơi ở của hoàng hậu, phi tần đời Hán, chỉ chốn cung cấm. </p>
+      </div>
+      <div>
+        <p data-doc="231">- <strong><em>Hai điển cố "bồng môn" và "tiêu thất" đặt cạnh nhau thể hiện thái độ khiêm nhường của Bích Châu khi tự nhận bản thân xuất thân nhỏ bé nhưng may mắn được vào hầu hạ nhà vua.</em></strong></p>
+      </div>
+      <div>
+        <p data-doc="232" class="lead"><strong><u>Ý nghĩa của việc sử dụng điển cố:</u></strong></p>
+        <p data-doc="233" class="prose">      Sử dụng từ ngữ chính xác và uyên bác, tác giả thể hiện sự hiểu biết sâu rộng về văn hóa và lịch sử, từ đó tăng tính thuyết phục cho lập luận và những lời khuyên của nhân vật. Đồng thời, cách diễn đạt này cũng làm cho bài tấu trở nên trang trọng và uy nghiêm hơn. Không chỉ vậy, việc sử dụng ngôn từ cổ điển còn thể hiện tấm lòng yêu nước và mong muốn đất nước được thịnh vượng của Bích Châu, phản ánh niềm tin sâu sắc vào đạo đức Nho giáo và tầm quan trọng của việc cai trị đất nước một cách sáng suốt, công bằng.</p>
+      </div>
+    </section>
+    <section>
+      <h2 data-doc="235" class="question"><strong>Câu 2:</strong></h2>
+      <div>
+        <p data-doc="236"><strong>1. Nhận diện các điển cố được sử dụng trong đoạn trích: </strong>bến Đố Phụ, nước cuốn ở Tiêm Đài, vợ họ Trương, làm tù nước Sở, hồn Tinh vệ, phú Li tao.</p>
+      </div>
+      <div>
+        <p data-doc="237" class="lead">​<strong>2. Diễn đạt không dùng điển cố:</strong></p>
+        <p data-doc="238" class="prose">Thiếp là cung nhân đời Trần Duệ Tông, không được chết trọn nghĩa vợ chồng hay giữ trọn danh tiết, chỉ là người hồng nhan bạc phận, lẻ loi chốn thủy cung. Từ khi xuống đây, sống chung với thủy quái tanh hôi, chịu nỗi oan khuất, cảnh tù đày, sầu dâng ngập biển, năm tháng lạnh lẽo, giận thân không hóa kiếp rửa oan được, đành đau lòng viết lời ai oán bày tỏ lòng trung trinh bị ruồng bỏ. Nay gặp đức Thánh hoàng, dám xin tâu bày, mong được cứu vớt để lại thấy ánh sáng mặt trời.</p>
+      </div>
+      <div>
+        <p data-doc="239" class="lead"><strong>3. Nhận xét tác dụng:</strong></p>
+        <p data-doc="240" class="lead"><em><u>Nội dung: </u></em></p>
+        <p data-doc="241">- Nhấn mạnh số phận bi kịch oan trái của người phụ nữ tài đức trong xã hội phong kiến</p>
+        <p data-doc="242">- Làm nổi bật lòng thủy chung, tiết hạnh, nỗi đau bị hiểu lầm và khát vọng được giải oan, được công nhận và cứu vớt.</p>
+      </div>
+      <div>
+        <p data-doc="243" class="lead"><em><u>Nghệ thuật</u></em></p>
+        <p data-doc="244">- Tạo sự hàm súc, cô đọng bằng cách dồn nén cả câu chuyện vào một cụm từ ngắn; khi lược bỏ điển cố, lời văn trở nên dài dòng, kể lể hơn.</p>
+        <p data-doc="245">- Tăng sắc thái trang nhã, cổ kính, uyên bác cho lời tâu bày trước bậc quân vương, đồng thời nâng cao sức gợi và chiều sâu biểu cảm cho đoạn văn.</p>
+      </div>
+    </section>
+    <section>
+      <h2 data-doc="247" class="question"><strong>Câu 3:</strong></h2>
+      <div>
+        <p data-doc="248" class="lead"><strong>Cơ Sở Lí Giải:</strong></p>
+        <p data-doc="249">-  "Hoa Quả Sơn" và "Thuỷ Liêm Động" là điển cố vì cả hai đều là những địa danh nổi tiếng xuất hiện trong các tác phẩm văn học đời trước, được tác giả đời sau dẫn lại một cách ngắn gọn, hàm súc</p>
+        <p data-doc="250">- "Hoa Quả Sơn" và "Thuỷ Liêm Động" vốn là hai địa danh hư cấu nổi tiếng trong tiểu thuyết cổ điển <em>Tây du kí</em> (Ngô Thừa Ân, Trung Quốc) – Nguyễn Huy Thiệp đã đưa hai địa danh này vào truyện ngắn Muối của rừng để gọi tên cho khu rừng dâu da.</p>
+      </div>
+      <div>
+        <p data-doc="251" class="lead"><strong>Tác dụng của việc sử dụng hai điển cố:  </strong></p>
+        <p data-doc="252" class="lead"><em><u>Về mặt nội dung: </u></em></p>
+        <p data-doc="253">- Tạo tính hàm súc, giàu sức gợi </p>
+        <p data-doc="254">-  Gợi tả không gian và số lượng: giúp người đọc ngay lập tức hình dung ra khung cảnh rừng dâu da hoang sơ, hiểm trở nhưng trù phú, và đặc biệt là có rất nhiều khỉ  ( tương tự như hoa quả sơn )</p>
+      </div>
+      <div>
+        <p data-doc="255">-  Khắc họa tâm lí và kinh nghiệm nhân vật:  sự am hiểu tường tận địa hình, tập tính loài vật được ông Diểu tính toán kĩ lưỡng trước khi đi săn, chọn đúng "sào huyệt" của khỉ để "chắc ăn hơn mà đỡ tốn sức </p>
+      </div>
+      <div>
+        <p data-doc="256">- Xây dựng không gian truyện: Biến khu rừng dâu da bình thường trở thành một thế giới tự nhiên sống động, có trật tự và linh hồn riêng, tạo tiền đề cho cuộc đụng độ giữa con người (ông Diểu) và thế giới tự nhiên hoang dã ở phần sau tác phẩm.</p>
+      </div>
+      <div>
+        <p data-doc="257" class="lead"><em><u>Về mặt nghệ thuật: </u></em></p>
+        <p data-doc="258">-Tạo lối diễn đạt sinh động, tăng tính biểu cảm </p>
+        <p data-doc="259">-Tạo giọng điệu hóm hỉnh, giàu liên tưởng: Việc ví von khu rừng dâu da như "Hoa Quả Sơn, Thuỷ Liêm Động" giúp câu văn trở nên cô đọng, giàu hình ảnh, mang màu sắc hài hước nhẹ nhàng và tạo sự thú vị cho người đọc nhờ khả năng liên tưởng văn chương.</p>
+      </div>
     </section>
   </template>
 </body>

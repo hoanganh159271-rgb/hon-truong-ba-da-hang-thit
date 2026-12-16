@@ -1,35 +1,41 @@
-# Hồn Trương Ba, da hàng thịt
+# Ngữ văn 12T1
 
-Bài văn về sự vay mượn, cải biến và sáng tạo của Lưu Quang Vũ từ truyện cổ tích cùng tên.
+[Mở trang chọn bài](https://hoanganh159271-rgb.github.io/hon-truong-ba-da-hang-thit/). Bấm tên phần để xem bìa. Chọn **Trình chiếu** để mở từ đầu ở chế độ toàn màn hình hoặc bấm số câu để bắt đầu từ câu đó.
 
-**Bấm Trình chiếu để bắt đầu.** Sau trang bìa là 10 trang, mỗi trang hiển thị đúng một đoạn gốc. Ở cỡ mặc định, chữ tự điều chỉnh theo độ dài đoạn và kích thước màn hình TV. Các dòng được căn đều hai lề, dòng đầu thụt nhẹ và dòng cuối căn trái.
+| Phần | Câu hỏi | Trang nội dung |
+| --- | ---: | ---: |
+| [1. Nhân vật quan trọng](https://hoanganh159271-rgb.github.io/hon-truong-ba-da-hang-thit/#phan-1) | 7 | 20 |
+| [2. Giấu của](https://hoanganh159271-rgb.github.io/hon-truong-ba-da-hang-thit/#phan-2) | 7 | 35 |
+| [3. Bình đựng lệ](https://hoanganh159271-rgb.github.io/hon-truong-ba-da-hang-thit/#phan-3) | 7 | 21 |
+| [4. Thực hành tiếng Việt](https://hoanganh159271-rgb.github.io/hon-truong-ba-da-hang-thit/#phan-4) | 3 | 13 |
 
-## Điều khiển khi thuyết trình
+[Bài văn Hồn Trương Ba, da hàng thịt](https://hoanganh159271-rgb.github.io/hon-truong-ba-da-hang-thit/#hon-truong-ba) vẫn có 10 trang, mỗi trang một đoạn. Các đường dẫn cũ đến từng đoạn vẫn dùng được.
+
+## Điều khiển
 
 | Thao tác | Phím hoặc nút |
 | --- | --- |
+| Đổi phần | Nhấn 1–4 hoặc bấm số phần ở góc trên bên phải |
+| Về bìa phần đang xem | Home hoặc bấm lại số phần đang sáng |
+| Về trang chọn bài | M hoặc bấm tên phần ở góc trên bên trái trong bốn bài mới |
+| Chuyển thẳng đến câu | Bấm nút **Câu** ở phía dưới rồi chọn số câu |
 | Trang sau | →, Page Down, phím cách hoặc vuốt sang trái |
 | Trang trước | ←, Page Up hoặc vuốt sang phải |
 | Đến một trang | Kéo chấm trên thanh tiến độ |
-| Toàn màn hình | F hoặc biểu tượng bốn góc ở phía trên bên phải |
-| Chỉnh cỡ chữ | A− và A+ hoặc phím − và + |
+| Đến cuối phần | End |
+| Bật hoặc tắt toàn màn hình | F hoặc biểu tượng bốn góc |
+| Chỉnh cỡ chữ | A−, A+ hoặc phím −, + |
 | Khôi phục cỡ chữ vừa khung | 0 |
-| Đọc tiếp trong cùng một trang khi phóng to | ↑, ↓ hoặc cuộn dọc |
-| Về bìa | Home hoặc bấm tên phần ở góc trên bên trái |
-| Đến cuối bài | End |
+| Đọc tiếp khi phóng to | ↑, ↓ hoặc cuộn dọc |
 
-## Mở trên máy tính
+Khi đổi phần giữa lúc trình chiếu, web nhớ trang gần nhất của từng phần trong lần mở hiện tại. Sau trang cuối, nút tiến sẽ đưa bạn về bìa của phần đó. Muốn lưu đường dẫn đến một trang cụ thể, sao chép địa chỉ khi đang xem trang đó.
 
-Tải mã nguồn bằng **Code → Download ZIP**, giải nén và mở `index.html` trong trình duyệt. Giữ nguyên hai thư mục `assets` và `fonts` cùng các tệp CSS và JavaScript. Hình và phông chữ đều có sẵn để trình chiếu khi không có mạng.
+## Mở trên máy tính khi không có mạng
 
-## Đưa lên GitHub Pages khi sẵn sàng
-
-Mở [Settings → Pages](https://github.com/hoanganh159271-rgb/hon-truong-ba-da-hang-thit/settings/pages). Nếu tài khoản yêu cầu kho công khai để dùng Pages, hãy chuyển kho sang **Public** khi bạn muốn công khai mã nguồn và toàn bài văn.
-
-Trong **Build and deployment**, chọn **Deploy from a branch**, nhánh `main`, thư mục `/(root)`, rồi **Save**.
+Tải mã nguồn bằng **Code → Download ZIP**, giải nén và mở `index.html`. Giữ nguyên hai thư mục `assets`, `fonts` và các tệp CSS, JavaScript cùng cấp.
 
 ## Nội dung và hình minh họa
 
-- Bài làm nằm trong `<template id="bai-lam">` của `index.html`. Mỗi `section` tương ứng với một đoạn văn. Trình duyệt ghép các phần `p` trong cùng một đoạn để hiển thị trọn vẹn trên một trang.
-- Hai tranh minh họa được tạo riêng bằng AI, lấy cảm hứng từ cuộc đối thoại Hồn và Xác cùng ván cờ trong vườn.
-- Các phông chữ nhúng là bản rút gọn cho tiếng Việt từ Playfair Display, Lora và Manrope. Xem [giấy phép SIL OFL](./fonts/LICENSE.txt).
+Bốn phần của **văn 12T1.docx** được lưu theo đúng thứ tự trong bốn thẻ `template` từ `phan-1` đến `phan-4` của `index.html`. Mỗi câu hỏi nằm trong một thẻ `section`. Mỗi khối `div` bên trong là một trang trả lời. Web giữ câu hỏi ở đầu trang, giữ trọn các đoạn văn dài và nhóm các dòng ngắn theo ý, theo lượt hội thoại. Thuộc tính `data-doc` là vị trí đoạn gốc, đếm từ 0. Bài nghị luận cũ ở thẻ `template` có mã `bai-lam`.
+
+Các tranh minh họa được tạo bằng AI. Các phông Playfair Display, Lora và Manrope đã được rút gọn cho tiếng Việt. Xem [giấy phép SIL OFL](./fonts/LICENSE.txt).
