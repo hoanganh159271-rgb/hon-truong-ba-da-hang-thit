@@ -2,7 +2,7 @@
 
 Bài văn về sự vay mượn, cải biến và sáng tạo của Lưu Quang Vũ từ truyện cổ tích cùng tên.
 
-**Bấm Trình chiếu để bắt đầu.** Bản trình chiếu có một trang bìa và 28 trang nội dung ở cỡ chữ mặc định trên TV 16∶9. Khi tăng cỡ chữ, các đoạn dài có thể được tách thêm để vừa màn hình.
+**Bấm Trình chiếu để bắt đầu.** Sau trang bìa là 10 trang, mỗi trang hiển thị đúng một đoạn gốc. Ở cỡ mặc định, chữ tự điều chỉnh theo độ dài đoạn và kích thước màn hình TV. Các dòng được căn đều hai lề, dòng đầu thụt nhẹ và dòng cuối căn trái.
 
 ## Điều khiển khi thuyết trình
 
@@ -13,7 +13,8 @@ Bài văn về sự vay mượn, cải biến và sáng tạo của Lưu Quang V
 | Đến một trang | Kéo chấm trên thanh tiến độ |
 | Toàn màn hình | F hoặc biểu tượng bốn góc ở phía trên bên phải |
 | Chỉnh cỡ chữ | A− và A+ hoặc phím − và + |
-| Khôi phục cỡ chữ | 0 |
+| Khôi phục cỡ chữ vừa khung | 0 |
+| Đọc tiếp trong cùng một trang khi phóng to | ↑, ↓ hoặc cuộn dọc |
 | Về bìa | Home hoặc bấm tên phần ở góc trên bên trái |
 | Đến cuối bài | End |
 
@@ -29,6 +30,6 @@ Trong **Build and deployment**, chọn **Deploy from a branch**, nhánh `main`, 
 
 ## Nội dung và hình minh họa
 
-- Bài làm nằm trong `<template id="bai-lam">` của `index.html`. Mỗi đoạn gốc là một `section`. Mỗi `p` là một nhịp trình chiếu.
+- Bài làm nằm trong `<template id="bai-lam">` của `index.html`. Mỗi `section` tương ứng với một đoạn văn. Trình duyệt ghép các phần `p` trong cùng một đoạn để hiển thị trọn vẹn trên một trang.
 - Hai tranh minh họa được tạo riêng bằng AI, lấy cảm hứng từ cuộc đối thoại Hồn và Xác cùng ván cờ trong vườn.
 - Các phông chữ nhúng là bản rút gọn cho tiếng Việt từ Playfair Display, Lora và Manrope. Xem [giấy phép SIL OFL](./fonts/LICENSE.txt).

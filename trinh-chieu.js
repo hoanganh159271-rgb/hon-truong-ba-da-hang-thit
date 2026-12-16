@@ -3,112 +3,66 @@
   'use strict';
   const $ = id => document.getElementById(id);
   const stage = $('stage'), cover = $('cover'), reader = $('reader');
-  const measure = $('measure'), bar = $('progress'), nav = stage.querySelector('nav');
+  const bar = $('progress'), nav = stage.querySelector('nav');
   const sizes = [0.84, 0.92, 1, 1.10, 1.22, 1.36, 1.5];
-  let size = 2, pages = [], page = -1, wordCount = 0, readingAt = -1;
-  let noticeTimer, layoutFrame = 0;
   const pad = number => String(number).padStart(2, '0');
-  const blocks = Array.from($('bai-lam').content.querySelectorAll('p'), p => {
-    const {heading, art} = p.parentElement.dataset;
-    const text = p.textContent;
-    // Use word positions instead of page numbers to retain the current place after reflow.
-    const words = [];
-    const matcher = /\S+/g;
-    let match;
-    while ((match = matcher.exec(text))) words.push(match.index);
-    const first = wordCount;
-    wordCount += words.length;
-    let offset = 0;
-    const runs = Array.from(p.childNodes, node => {
-      const start = offset;
-      offset += node.textContent.length;
-      return {start, end:offset, tag:node.nodeType === 1 ? node.localName : ''};
+  let size = 2, page = -1, wordCount = 0, noticeTimer, layoutFrame = 0;
+
+  // One section is one slide. Retain the old word anchors for bookmarked links.
+  const pages = Array.from($('bai-lam').content.querySelectorAll('section'), section => {
+    const {heading, art} = section.dataset;
+    // Rejoin the existing fragments with their emphasis intact. No text is fetched.
+    const source = document.createElement('p');
+    source.className = 'passage';
+    section.querySelectorAll('p').forEach((fragment, i) => {
+      if (i) source.append(' ');
+      const copy = fragment.cloneNode(true);
+      source.append(...copy.childNodes);
     });
-    return {heading, art, kind:p.className, text, words, runs, first};
+    const nodes = document.createTreeWalker(source, NodeFilter.SHOW_TEXT);
+    while (nodes.nextNode()) {
+      const node = nodes.currentNode;
+      node.data = node.data.replace(/ +([.;,])/g, '\u202f$1')
+                           .replace(/ +– +/g, '\u00a0–\u00a0')
+                           .replace(/(\/ \S+) /g, '$1\u00a0');
+    }
+    const first = wordCount;
+    wordCount += source.textContent.trim().split(/\s+/).length;
+    return {heading, art, source, first};
   });
+  // Override the legacy range and hidden measurement container in the static template.
+  const oldMeasure = $('measure');
+  if (oldMeasure) oldMeasure.remove();
+  bar.max = pages.length;
+  $('total').textContent = pad(pages.length);
 
-  function paragraph(block, a, b) {
-    const p = document.createElement('p');
-    p.className = 'passage ' + block.kind + (a ? ' continued' : '');
-    const start = block.words[a];
-    const end = block.words[b] || block.text.length;
-    for (const run of block.runs) {
-      if (run.end <= start || run.start >= end) continue;
-      const left = Math.max(run.start, start), right = Math.min(run.end, end);
-      const part = block.text.slice(left, right).replace(/\s+([;,.])/g, '\u00a0$1');
-      const text = right === end ? part.trimEnd() : part;
-      if (!text) continue;
-      if (!run.tag) p.append(document.createTextNode(text));
-      else {
-        const span = document.createElement(run.tag);
-        if (block.kind === 'citation' && text.includes(' / ')) {
-          const verses = text.split(' / ');
-          span.append(verses[0] + ' /', document.createElement('br'), ' ' + verses[1]);
-        } else span.textContent = text;
-        p.append(span);
-      }
-    }
-    return p;
-  }
-
-  // Keep edited passages together wherever possible. For smaller screens, measure
-  // the actual typeface and prefer a sentence or clause boundary near the middle.
-  function paginate(block, height) {
-    const last = block.words.length;
-    let a = 0;
-    const fits = b => {
-      const p = paragraph(block, a, b);
-      measure.replaceChildren(p);
-      return p.getBoundingClientRect().height <= height && p.scrollWidth <= measure.clientWidth + 1;
-    };
-    while (a < last) {
-      let b = last;
-      if (!fits(b)) {
-        let lo = a + 1, hi = last;
-        while (lo + 1 < hi) {
-          const mid = Math.floor((lo + hi) / 2);
-          if (fits(mid)) lo = mid;
-          else hi = mid;
-        }
-        const capacity = lo - a;
-        const goal = a + (last - a) / Math.ceil((last - a) / capacity);
-        let best = -Infinity;
-        b = lo;
-        for (let i = Math.max(a + 1, a + Math.floor(capacity * .46)); i <= lo; i++) {
-          const before = block.text.slice(block.words[i-1], block.words[i]).trim();
-          const after = block.text.slice(block.words[i], block.words[i+1]).trim();
-          if (/^[;.,:!?]/.test(after) || /^(?:–|\/)$/.test(before) || /^(?:–|\/)$/.test(after)) continue;
-          const pause = /[.!?]["”)]?$/.test(before) && !/V\.G\./.test(before) ? 4 :
-                        /[;:]["”)]?$/.test(before) ? 2.6 : /,$/.test(before) ? 1.7 : 0;
-          const splitName = /^[A-ZĐÀ-Ỹ]/.test(before) && /^[A-ZĐÀ-Ỹ]/.test(after) && !pause;
-          const balance = Math.abs(i - goal) / capacity;
-          const score = pause - balance * 7 - (splitName ? 2 : 0) - (last-i < capacity*.30 ? 4 : 0);
-          if (score > best) { best = score; b = i; }
-        }
-        if (b !== lo && !fits(b)) b = lo;
-      }
-      pages.push({block, a, b, first:block.first+a, end:block.first+b});
-      a = b;
-    }
-  }
-
-  function updateSize() {
-    stage.style.setProperty('--scale', sizes[size]);
-    $('smaller').disabled = size === 0;
-    $('larger').disabled = size === sizes.length - 1;
-  }
-
+  // Measure the actual paragraph after font loading, resizing or changing slides.
+  // Fit at the default size. Manual zoom keeps the whole paragraph on this slide.
   function layout() {
     layoutFrame = 0;
-    const height = measure.getBoundingClientRect().height - 3;
-    if (height < 40 || !measure.clientWidth) return;
-    pages = [];
-    for (const block of blocks) paginate(block, height);
-    measure.replaceChildren();
-    bar.max = pages.length;
-    $('total').textContent = pad(pages.length);
-    const index = pages.findIndex(p => readingAt >= p.first && readingAt < p.end);
-    display(index, false, true);
+    const p = reader.firstElementChild;
+    if (!p || !reader.clientWidth || !reader.clientHeight) return;
+    const scrollRange = reader.scrollHeight - reader.clientHeight;
+    const position = scrollRange > 0 ? reader.scrollTop / scrollRange : 0;
+    reader.classList.add('sizing');
+    reader.classList.remove('scrollable');
+    const h = reader.clientHeight, w = reader.clientWidth;
+    const setType = px => p.style.setProperty('--type', px + 'px');
+    let low = 0, high = Math.min(w * .083, h * .098);
+    // A small vertical allowance keeps diacritics clear of the navigation.
+    const room = h - Math.max(4, h * .022);
+    while (high - low > .12) {
+      const mid = (low + high) / 2;
+      setType(mid);
+      if (p.getBoundingClientRect().height <= room && p.scrollWidth <= w + 1) low = mid;
+      else high = mid;
+    }
+    setType(Math.max(12, low) * sizes[size]);
+    reader.classList.remove('sizing');
+    const scrollable = reader.scrollHeight > h + 1;
+    reader.classList.toggle('scrollable', scrollable);
+    reader.tabIndex = scrollable ? 0 : -1;
+    reader.scrollTop = position * (reader.scrollHeight - h);
   }
   function queueLayout() {
     if (!layoutFrame) layoutFrame = requestAnimationFrame(layout);
@@ -116,7 +70,8 @@
   function changeSize(n) {
     if (page < 0 || n < 0 || n >= sizes.length || n === size) return;
     size = n;
-    updateSize();
+    $('smaller').disabled = size === 0;
+    $('larger').disabled = size === sizes.length - 1;
     layout();
   }
 
@@ -129,14 +84,15 @@
   function currentHash() {
     const hit = /^#doc-(\d+)$/.exec(location.hash);
     const anchor = hit ? Number(hit[1]) - 1 : -1;
-    return anchor >= 0 && anchor < wordCount ? anchor : -1;
+    if (anchor < 0 || anchor >= wordCount) return -1;
+    return pages.findIndex((item, i) => !pages[i+1] || anchor < pages[i+1].first);
   }
   function display(index, animate = true, keepPosition = false) {
     if (index < -1 || index >= pages.length) return;
     page = index;
     const onCover = page === -1;
     if (!keepPosition) {
-      readingAt = onCover ? -1 : pages[page].first;
+      const readingAt = onCover ? -1 : pages[page].first;
       const target = location.href.split('#')[0] + (onCover ? '' : '#doc-' + (readingAt + 1));
       try { history.replaceState(null, '', target); } catch (_) { /* Available offline without history access. */ }
     }
@@ -150,18 +106,19 @@
       $('home').removeAttribute('title');
       $('home').removeAttribute('aria-label');
       stage.removeAttribute('data-art');
-      stage.removeAttribute('data-style');
+      reader.classList.remove('scrollable');
       return;
     }
-    const {block, a, b} = pages[page];
+    const block = pages[page];
     stage.dataset.art = block.art;
-    stage.dataset.style = block.kind;
     $('topic').textContent = block.heading;
     $('home').title = 'Về trang bìa (Home)';
     $('home').setAttribute('aria-label', block.heading + '. Về trang bìa');
-    const p = paragraph(block, a, b);
+    const p = block.source.cloneNode(true);
     if (animate) p.classList.add('enter');
     reader.replaceChildren(p);
+    reader.scrollTop = 0;
+    layout();
     $('number').textContent = pad(page+1);
     bar.value = page+1;
     bar.style.setProperty('--read', (page / Math.max(1, pages.length-1) * 100) + '%');
@@ -213,7 +170,11 @@
   });
   document.addEventListener('keydown', e => {
     if (e.altKey || e.ctrlKey || e.metaKey || e.isComposing) return;
-    if (e.target === bar && ['ArrowRight','ArrowDown','ArrowUp','ArrowLeft'].includes(e.key)) return;
+    if (reader.classList.contains('scrollable') && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+      e.preventDefault();
+      reader.scrollBy(0, (e.key === 'ArrowDown' ? 1 : -1) * reader.clientHeight * .66);
+      return;
+    }
     if (e.target instanceof HTMLButtonElement && (e.key === 'Enter' || e.key === ' ')) return;
     let handled = true;
     switch (e.key) {
@@ -245,14 +206,12 @@
     if (Math.abs(x) >= 45 && Math.abs(x) > Math.abs(y)*1.5) display(page + (x < 0 ? 1 : -1));
   }, {passive:true});
 
-  window.addEventListener('hashchange', () => { readingAt = currentHash(); queueLayout(); });
+  window.addEventListener('hashchange', () => display(currentHash(), false, true));
   window.addEventListener('resize', queueLayout);
-  if ('ResizeObserver' in window) new ResizeObserver(queueLayout).observe(measure);
+  if ('ResizeObserver' in window) new ResizeObserver(queueLayout).observe(reader);
   document.addEventListener('fullscreenchange', syncFull);
   document.addEventListener('webkitfullscreenchange', syncFull);
-  readingAt = currentHash();
-  updateSize();
-  layout();
+  display(currentHash(), false, true);
   if (document.fonts) {
     Promise.all([document.fonts.load('32px MucVan'),document.fonts.load('italic 32px MucVan'),document.fonts.ready])
       .then(queueLayout, queueLayout);
