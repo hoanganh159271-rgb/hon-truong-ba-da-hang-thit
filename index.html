@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#fbf1dd">
+  <meta name="description" content="Bài văn về sự vay mượn, cải biến và sáng tạo của Lưu Quang Vũ từ truyện cổ tích Hồn Trương Ba, da hàng thịt.">
+  <title>Hồn Trương Ba, da hàng thịt · Lưu Quang Vũ</title>
+  <link rel="icon" href="./assets/dau-son.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./trinh-chieu.css">
+  <script src="./trinh-chieu.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></symbol>
+    <symbol id="collapse" viewBox="0 0 24 24"><path d="M3 8h5V3m13 5h-5V3M3 16h5v5m13-5h-5v5"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18M13 4l8 8-8 8"/></symbol>
+    <symbol id="restart" viewBox="0 0 24 24"><path d="M3 5v6h6M4 10a8.4 8.4 0 1 1 1 7"/></symbol>
+  </svg>
+
+  <main id="stage" class="is-cover" aria-label="Bài văn trình chiếu">
+    <div id="scene" aria-hidden="true">
+      <img src="./assets/hon-va-xac.webp" class="painting portraits" alt="" fetchpriority="high">
+      <img src="./assets/ban-co.webp" class="painting garden" alt="">
+    </div>
+    <header class="top">
+      <button type="button" id="home" disabled>
+        <img src="./assets/dau-son.svg" alt="" width="48" height="48">
+        <span id="topic">Nghị luận văn học</span>
+      </button>
+      <div class="tools">
+        <div class="type-tools" role="group" aria-label="Cỡ chữ">
+          <button type="button" id="smaller" aria-label="Thu nhỏ chữ" title="Thu nhỏ chữ (−)">A−</button>
+          <button type="button" id="larger" aria-label="Phóng to chữ" title="Phóng to chữ (+)">A+</button>
+        </div>
+        <button type="button" class="circle" id="fullscreen" aria-label="Toàn màn hình" title="Toàn màn hình (F)">
+          <svg aria-hidden="true"><use href="#expand"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div id="cover">
+      <div class="cover-copy">
+        <h1>Hồn Trương Ba,<br><i>da hàng thịt</i></h1>
+        <svg class="stroke" viewBox="0 0 164 10" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M1 6 Q12 1 29 3T63 1L62 2Q88 0 160 6L122 5 146 7Q82 4 71 7L79 7Q60 9 17 8L11 10 13 8 0 9Z"/>
+          <path d="M90 7l36 .5-16 .9zM1 4l12-2-6 2z"/>
+        </svg>
+        <p>Sự vay mượn, cải biến và sáng tạo của <b>Lưu Quang Vũ</b> từ truyện cổ tích cùng tên.</p>
+        <button type="button" id="begin" title="Bắt đầu trình chiếu toàn màn hình">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.6c0-1.45 1.48-2.28 2.72-1.55l12.23 7.38c1.22.73 1.22 2.41 0 3.14L7.72 20.95C6.48 21.68 5 20.85 5 19.4Z"/></svg>
+          Trình chiếu
+        </button>
+      </div>
+    </div>
+
+    <article id="reader" aria-label="Nội dung bài làm" aria-live="polite" aria-atomic="true" hidden></article>
+    <div id="measure" aria-hidden="true"></div>
+
+    <nav class="bottom" aria-label="Điều hướng bài văn" hidden>
+      <div id="counter"><span id="number"></span><span class="slash">/</span><span id="total"></span></div>
+      <input id="progress" type="range" min="1" max="28" value="1" step="1" aria-label="Chuyển đến trang">
+      <div class="nav-buttons">
+        <button type="button" class="circle" id="prev" aria-label="Trang trước" title="Trang trước (←)">
+          <svg aria-hidden="true"><use href="#arrow"/></svg>
+        </button>
+        <button type="button" class="circle" id="next" aria-label="Trang sau" title="Trang sau (→)">
+          <svg aria-hidden="true"><use href="#arrow"/></svg>
+        </button>
+      </div>
+    </nav>
+
+    <div id="notice" role="status" hidden></div>
+    <noscript>Hãy bật JavaScript trong trình duyệt để chuyển trang.</noscript>
+  </main>
+
+  <template id="bai-lam">
+    <section data-heading="Mở bài" data-art="garden">
+      <p class="citation">Nhà phê bình văn học Nga V.G. Belinsky từng nhận định: <em>"Văn học không phải là sự sao chép tự nhiên, mà là sự tái tạo lại thực tại qua lăng kính sáng tạo của người nghệ sĩ."</em></p>
+      <p>Thật vậy, từ điểm tựa vững chắc của kho tàng văn học dân gian Lưu Quang Vũ đã cải biến truyện cổ tích cùng tên thành vở kịch <em>Hồn Trương Ba, da hàng thịt</em> (viết năm 1981, công diễn năm 1984). Qua ngòi bút nhân văn, tác giả không chỉ thổi hồn vào nguyên tác mà còn gợi mở những suy tư về quyền được sống và <strong>khát vọng hoàn thiện nhân cách con người</strong>.</p>
+    </section>
+    <section data-heading="Sự kế thừa" data-art="garden">
+      <p>Khởi nguồn từ nền tảng cốt truyện sẵn có, Lưu Quang Vũ đã giữ lại <strong>tình huống khởi đầu đầy trớ trêu</strong>: “Trương Ba không may qua đời vì sự nhầm lẫn của thiên đình, và nhờ phép thuật của tiên cờ Đế Thích, ông được hồi sinh vào thân xác anh hàng thịt mới mất để tiếp tục hiện hữu trên dương thế”.</p>
+      <p>Đồng thời, các nhân vật cốt lõi từ Trương Ba hiền hậu, giỏi đánh cờ; anh hàng thịt chất phác; thần cờ Đế Thích, Nam Tào, Bắc Đẩu cùng gia đình hai bên đều được kế thừa nguyên vẹn. Bên cạnh tuyến nhân vật, những motip quen thuộc cũng được ta bắt gặp qua <strong>tình bạn tri kỉ qua bàn cờ</strong> giữa người trần và thần tiên gắn với nén hương thiêng hay phép đổi hồn – xác kì ảo.</p>
+      <p>Ở đây, ông không sao chép hay minh họa lại tích xưa một cách thụ động mà ông chỉ mượn cốt truyện đã ăn sâu trong tâm thức người Việt làm <strong>điểm tựa gần gũi, thân quen</strong>. Qua đó, vở kịch tạo nên sự đồng cảm với không gian sân khấu, giúp người xem dễ dàng hòa nhịp cùng những giằng xé nội tâm của nhân vật.</p>
+    </section>
+    <section data-heading="Tình huống kịch" data-art="portraits">
+      <p class="spotlight">Dẫu vậy, giá trị làm nên tầm vóc của một tác phẩm không chỉ nằm ở sự vay mượn mà còn ở <strong>bản lĩnh làm mới chất liệu xưa</strong>.</p>
+      <p>Như Leonid Leonov từng quan niệm rằng: "Mỗi tác phẩm nghệ thuật phải là <strong>một phát minh về hình thức và một khám phá về nội dung</strong>", và Lưu Quang Vũ đã đáp ứng trọn vẹn tinh thần ấy qua quá trình cải biến đầy bứt phá, thay vì khép lại câu chuyện bằng phán quyết của quan huyện và cái kết đoàn tụ êm đềm trước đó thì vở kịch lại thay bằng sự tắc trách của Nam Tào khi bắt chết nhầm.</p>
+      <p class="spotlight">Hơn thế nữa, ông còn táo bạo đảo ngược điểm kết có hậu của cổ tích thành <strong>điểm mở cho chuỗi bi kịch sống nhờ, sống tạm</strong>.</p>
+      <p>Qua đó tác phẩm đã đóng lại với phần kết hoàn toàn mới: Trương Ba từ chối nhập vào xác bé cu Tị, bẻ gãy bó hương xin cứu sống đứa trẻ, trả lại xác cho anh hàng thịt và <strong>chọn cái chết hẳn</strong>. Đoạn kết đã biến phần điểm dừng ấy thành điểm khởi đầu cho những trăn trở tâm lí sâu xa của nhân vật.</p>
+    </section>
+    <section data-heading="Xung đột kịch" data-art="portraits">
+      <p>Cùng với đó, trọng tâm xung đột của mạch truyện gốc đã được Lưu Quang Vũ chuyển hẳn từ <em>mâu thuẫn bên ngoài:</em> giữa hai người phụ nữ cùng tranh một người chồng sang <em>mâu thuẫn bên trong nội tâm nhân vật</em> rồi bùng nổ thành sự va chạm gay gắt với chính những người mình thân yêu.</p>
+      <p>Trước hết là cuộc giằng xé âm thầm mà quyết liệt <strong>giữa Hồn và Xác</strong>: tâm hồn nhân hậu, thanh cao của Trương Ba khi phải trú ngụ trong thể xác thô lỗ, đầy bản năng của anh hàng thịt đã dần chịu sự chi phối và dần thay đổi, từ việc bắt đầu thích ăn ngon, thèm rượu thịt, hay lỡ tay tát con tóe máu trong cơn nóng giận cho đến những ham muốn bản năng dung tục.</p>
+    </section>
+    <section data-heading="Xung đột kịch" data-art="portraits">
+      <p>Cũng chính từ sự lệch pha giữ tâm hồn và thể xác ấy đã tạo ra <strong>sự rạn nứt đau đớn</strong> giữa Trương Ba với người thân. Từ người vợ hiền đau khổ muốn lặng lẽ rời đi vì thấy chồng thay tính đổi nết; đến cháu Gái khước từ khi cho rằng ông làm gãy chồi cam, giẫm nát cây sâm quý và hỏng diều cu Tị ; còn chị con dâu thấu hiểu nhưng xót xa thấy thầy dần <em>"lệch lạc, nhoà mờ"</em> .</p>
+      <p class="spotlight">Tất cả đã đẩy Trương Ba rơi vào nỗi bi kịch <strong>bị từ chối ngay trong chính ngôi nhà thân thuộc của mình</strong>.</p>
+    </section>
+    <section data-heading="Hệ thống nhân vật" data-art="portraits">
+      <p>Không chỉ tập trung vào Trương Ba, Lưu Quang Vũ còn thổi chiều sâu tư tưởng mới vào toàn bộ hệ thống nhân vật. Từ một hình hài vô tri trong cổ tích, Xác hàng thịt được tách ra <strong>đối thoại bình đẳng với phần Hồn</strong>; bằng lí lẽ ranh mãnh, thực dụng, Xác phơi bày sức mạnh lấn át của vật chất và vạch trần những "trò chơi tâm hồn" tự dối mình của Trương Ba.</p>
+      <p>Trong khi đó, tiên cờ Đế Thích không đơn thuần là vị thần ban ơn mà đại diện cho lối nghĩ phiến diện, coi trọng sự tồn tại hình thức (<em>"sống dù với bất cứ giá nào"</em>), thậm chí có phần ích kỉ khi cần người đọ cờ để chứng tỏ tài năng.</p>
+      <p>Ngoài ra, <strong>không gian gia đình và xã hội</strong> cũng được mở rộng để soi chiếu số phận nhân vật chính: tiếng khóc mất con của chị Lụa, sự thẳng thắn của trưởng Hoạt hay thói sách nhiễu của lí trưởng càng đẩy bi kịch lên cao trào.</p>
+    </section>
+    <section data-heading="Chủ đề và tư tưởng" data-art="portraits">
+      <p>Nhờ vậy, chủ đề và tư tưởng của tác phẩm cũng được nâng lên một tầng ý nghĩa sâu sắc. Từ quan niệm dân gian đơn giản ca ngợi tình nghĩa vợ chồng son sắt, đề cao trí tuệ và tài năng, thì vở kịch khẳng định triết lí sâu sắc: được sống là điều quý giá, nhưng <strong>được sống là chính mình</strong> trong sự hài hòa giữa tâm hồn và thể xác còn đáng trân trọng hơn.</p>
+      <p>Ra đời giữa bối cảnh xã hội Việt Nam những năm 1980 nhiều trăn trở, tác phẩm còn phê phán sắc bén bệnh hình thức, <strong>nguy cơ tha hóa bởi dục vọng vật chất</strong> và thói quan liêu của quyền lực qua hình tượng Nam Tào, Bắc Đẩu, Ngọc Hoàng.</p>
+      <p>Có thể nói, sự cải biến của Lưu Quang Vũ đã thổi một luồng sinh khí mới, nâng tầm câu chuyện dân gian thành tác phẩm kịch giàu tính đối thoại và mang diện mạo hiện đại. Nhờ vậy, vở kịch vượt khỏi khuôn khổ một bài học đạo đức thông thường để chạm tới <strong>những chất vấn sâu xa về kiếp người</strong>, để lại dư âm khó phai trong lòng độc giả.</p>
+    </section>
+    <section data-heading="Hình thức nghệ thuật" data-art="garden">
+      <p>Sức lay động bền bỉ ấy không chỉ đến từ chiều sâu triết lí mà còn bắt nguồn từ những sáng tạo tinh tế về hình thức thể hiện, khi tác giả chuyển câu chuyện từ lối kể dân gian theo trình tự thời gian với ngôi kể thứ ba khách quan sang <strong>sân khấu kịch nói</strong> giàu kịch tính và cô đọng.</p>
+      <p class="spotlight">Có thể thấy, <strong>màn phân thân đối thoại nội tâm giữa Hồn và Xác</strong> ngay trên sân khấu là một sáng tạo giàu sức gợi, giúp hiện hữu những giằng xé vô hình trong tâm khảm con người.</p>
+      <p>Cùng với đó, <strong>ngôn ngữ kịch mang sắc thái đa thanh</strong>, hòa quyện tự nhiên giữa lời ăn tiếng nói đời thường mộc mạc, đằm thắm của người vợ, cái Gái, với lớp ngôn ngữ triết luận sâu lắng trong các cuộc trò chuyện với Đế Thích.</p>
+      <p>Sau những lớp kịch căng thẳng, đoạn kết lại mang âm hưởng trữ tình bay bổng: Trương Ba hóa thân vào màu xanh khu vườn, ánh lửa bếp và trái na cái Gái chia cho cu Tị, khẳng định <strong>sự bất tử của những giá trị tốt lành</strong>.</p>
+    </section>
+    <section data-heading="Đánh giá chung" data-art="garden">
+      <p class="spotlight">Vượt ra khỏi khuôn khổ một vở kịch, hành trình sáng tạo của Lưu Quang Vũ đã khẳng định vẻ đẹp bền bỉ của quy luật nghệ thuật: <strong>kế thừa truyền thống là cuộc đối thoại ấm áp để ươm mầm giá trị mới</strong>.</p>
+      <p>Thành công của tác phẩm là kết tinh từ <strong>tài năng, vốn sống phong phú và tấm lòng nhân hậu</strong> của người nghệ sĩ khi làm chủ chất liệu xưa. Qua đó, vở kịch giúp người đọc chạm tới chiều sâu tư tưởng nhân văn, từ đó thêm yêu và trân quý sự sống đích thực của chính mình.</p>
+    </section>
+    <section data-heading="Kết bài" data-art="garden">
+      <p class="citation">Chế Lan Viên từng cho rằng: <em>"Khi ta ở chỉ là nơi đất ở / Khi ta đi đất bỗng hóa tâm hồn."</em></p>
+      <p>Bằng sự kết hợp hài hòa giữa cốt lõi dân gian và những đổi mới sâu sắc về hình thức lẫn tư tưởng, Lưu Quang Vũ đã chưng cất truyện cổ <em>Hồn Trương Ba, da hàng thịt</em> thành những suy tư lắng đọng về <strong>lẽ sống làm người</strong>.</p>
+      <p class="spotlight">Giữa nhịp sống hiện đại hôm nay, vở kịch vẫn là lời nhắc nhở chân thành, thôi thúc mỗi chúng ta biết trân trọng sự sống và giữ gìn vẻ đẹp tâm hồn để <strong>được sống trọn vẹn là chính mình.</strong></p>
+    </section>
+  </template>
+</body>
+</html>
